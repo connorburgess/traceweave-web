@@ -40,7 +40,7 @@ Galley is not a site dependency and adds no routes or build plugins. Edits stay 
 
 ## Static export
 
-`npm run build` outputs a fully static site to `out/` with zero database, cookies, analytics, third-party scripts, external fonts, or API routes. Open Graph and Twitter card images, `sitemap.xml`, and `robots.txt` are generated at build time.
+`npm run build` outputs a static site to `out/`. The root layout configures Vercel Analytics (`@vercel/analytics/next`) and Speed Insights (`@vercel/speed-insights/next`); this describes source configuration, not verified runtime network, cookie or privacy behavior. Fonts are self-hosted. Open Graph and Twitter card images, `sitemap.xml`, and `robots.txt` are generated at build time.
 
 ## Licences
 

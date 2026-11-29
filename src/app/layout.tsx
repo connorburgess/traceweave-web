@@ -8,6 +8,8 @@ import "@fontsource/ibm-plex-sans/600.css";
 import "@fontsource/ibm-plex-sans/700.css";
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { resolveHref } from "@/components/RichText";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -67,6 +69,8 @@ export const metadata: Metadata = {
 };
 
 const GA_MEASUREMENT_ID = "G-17KBP81X68";
+const CLARITY_PROJECT_ID = "zl09brad3y";
+const CF_BEACON_TOKEN = "d4569bcc80944a4fad64a12ce65f56e3";
 
 const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem("traceweave-theme");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");}if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("has-motion");setTimeout(function(){document.documentElement.classList.add("hero-entered");},1500);}}catch(e){}})();`;
 
@@ -130,6 +134,8 @@ export default function RootLayout({
         />
         <main id="main-content">{children}</main>
         <SiteFooter content={footerContent} />
+        <Analytics />
+        <SpeedInsights />
         {process.env.NODE_ENV === "production" && (
           <>
             <Script
@@ -139,6 +145,14 @@ export default function RootLayout({
             <Script id="google-analytics" strategy="afterInteractive">
               {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '${GA_MEASUREMENT_ID}');`}
             </Script>
+            <Script id="microsoft-clarity" strategy="afterInteractive">
+              {`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","${CLARITY_PROJECT_ID}");`}
+            </Script>
+            <Script
+              src="https://static.cloudflareinsights.com/beacon.min.js"
+              data-cf-beacon={JSON.stringify({ token: CF_BEACON_TOKEN })}
+              strategy="afterInteractive"
+            />
           </>
         )}
       </body>

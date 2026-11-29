@@ -72,6 +72,9 @@ const ALLOWED_EXTERNAL_HOSTS = new Set([
   "creativecommons.org",
   "www.apache.org",
   "www.w3.org",
+  "www.googletagmanager.com",
+  "www.clarity.ms",
+  "static.cloudflareinsights.com",
 ]);
 
 const ALLOWED_EMAILS = new Set(["connor@seatbeltlabs.com"]);

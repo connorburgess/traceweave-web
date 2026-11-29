@@ -66,6 +66,9 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+  verification: {
+    google: "SXEcMWZxypPOuDjbI4hB3s27iq4mwR57Pek9Zb3_z9g",
+  },
 };
 
 const GA_MEASUREMENT_ID = "G-17KBP81X68";

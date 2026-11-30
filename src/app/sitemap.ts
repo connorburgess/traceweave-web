@@ -8,6 +8,7 @@ const ROUTES = [
   "/how-it-works",
   "/coverage",
   "/evidence",
+  "/agents",
   "/roadmap",
   "/about",
 ] as const;

@@ -63,6 +63,7 @@ const ALLOWED_COPYRIGHT_NAMES = new Set([
 ]);
 
 const ALLOWED_EXTERNAL_HOSTS = new Set([
+  "127.0.0.1",
   "traceweave.org",
   "docs.traceweave.org",
   "shelf.traceweave.org",

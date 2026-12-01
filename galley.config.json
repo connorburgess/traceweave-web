@@ -31,5 +31,13 @@
       "label": "Site chrome",
       "url": null
     }
-  ]
+  ],
+  "deploy": {
+    "target": "galley-cloud",
+    "account": "galley-cloud",
+    "project": "traceweave",
+    "productionUrl": "https://traceweave.galleycms.dev",
+    "defaultUrl": "https://traceweave.galleycms.dev",
+    "autoDeploy": true
+  }
 }

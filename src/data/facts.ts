@@ -4,7 +4,7 @@ export const SPEC_DRAFT_VERSION = "0.1.0-draft.1";
 
 export const ROADMAP_COUNTS = {
   asOf: "2026-11-27",
-  updated: "2026-11-27",
+  updated: "2026-12-02",
   sourcePath: "ROADMAP.md",
   anchor: "progress-count",
   core: {
@@ -343,11 +343,31 @@ export const FACT_VALUES: Record<string, string> = {
   "imgm.wmCopier": "90.83%",
   "imgm.x1Bch": "5.9–15.3%",
 
-  // Signing interop (M4.1-M4.2)
+  // Signing interop (M4.1-M4.2) & draft-5 registration contract (spec/registration-record.md)
   "m4.dsseOutcomes": "66",
   "m4.stmtBytes": "762-byte",
   "m4.commitOutcomes": "50",
   "m4.totalOutcomes": "126",
+  "reg.rfc5280": "5280",
+  "reg.rfc4998": "4998",
+  "reg.rsaMinBits": "2,048",
+  "reg.rsaMaxBits": "8,192",
+  "reg.certListMax": "32",
+  "reg.pathMaxBelowRoot": "11",
+  "reg.maxDepth": "64",
+  "reg.otsMarginSeconds": "7,200",
+  "reg.otsMaxOpsPerPath": "256",
+  "reg.otsMaxMsgBytes": "4,096",
+  "reg.otsMaxSteps": "4,096",
+  "reg.otsMaxProofBytes": "1 MiB",
+  "reg.maxBundleMib": "16",
+  "reg.maxPolicyMib": "1",
+  "reg.maxRootCertKib": "256",
+  "reg.maxHeaderMib": "256",
+  "reg.maxSubjects": "64",
+  "reg.maxSigs": "64",
+  "reg.maxWitnesses": "64",
+  "reg.maxEvidences": "256",
 };
 
 /**
@@ -581,6 +601,26 @@ export const CITED_FACTS: readonly CitedFact[] = [
     ],
   },
   {
+    id: "registration-offline-hardening",
+    sourcePath: "spec/registration-record.md",
+    label: "Hardened draft-5 offline RFC 3161, OpenTimestamps, witness, and input limits",
+    numbers: [
+      "5280",
+      "4998",
+      "2,048",
+      "8,192",
+      "32",
+      "11",
+      "64",
+      "7,200",
+      "256",
+      "4,096",
+      "1 MiB",
+      "16",
+      "1",
+    ],
+  },
+  {
     id: "c2pa-av-scoping",
     sourcePath: "ROADMAP.md",
     label: "C2PA 2.5 mapping pin and Lane 15 audio/video scoping",
@@ -665,7 +705,7 @@ export const COVERAGE_ITEMS: readonly CoverageItem[] = [
     status: "Implemented (draft)",
     statusTone: "active" as const,
     summary:
-      "First two code case-study profiles, working end to end across two independent implementations (Rust and Go, hand-written lexers) as evidence that the specification can be implemented independently. Includes exact and normalized channels, local private catalogues, and byte-identical comparison reports. Held-out corpus evaluation (M3) has not been run yet.",
+      "First two code case-study profiles, working end to end across two independent implementations (Rust and Go, hand-written lexers) as evidence that the specification can be implemented independently. Includes exact and normalized channels, local private catalogues, and byte-identical comparison reports. Held-out corpus evaluation (M3) is now underway (starting from the 48-repository licensed corpus and disjoint splits; pilot and held-out runs are in progress, with no published recall or false-alarm results yet).",
     sourcePath: "ROADMAP.md",
     anchor: "later-profiles-and-sequence",
   },
@@ -741,7 +781,7 @@ export const PLANNED_CAPABILITIES = [
     gates: "M4.1–M4.6",
     status: "Met (6 of 6 M4 gates)",
     summary:
-      "All 6 M4 gates are met: registration and trust-policy specifications and their fixtures are promoted, and disclosure review is closed. Independent Rust and Go offline-first registration (draft-5 plus §4.7 claims.aiUse and §9.1 tw1-) passes the recorded registration fixture suite with zero divergences. The separate minimal-core in-toto adapter has Python fixture evidence (4 accept / 26 reject); implementation parity is unverified.",
+      "All 6 M4 gates are met: registration and trust-policy specifications and their fixtures are promoted, and disclosure review is closed. Independent Rust and Go offline-first registration (draft-5 plus §4.7 claims.aiUse and §9.1 tw1-) passes the recorded registration fixture suite with zero divergences. The hardened draft-5 contract specifies real-format offline RFC 3161 and Bitcoin OpenTimestamps verification, single-signature witness bundles anchored before signature checks, two-pass key-event lifecycle evaluation, deterministic refusal ordering, and explicit input/safety limits. The separate minimal-core in-toto adapter has Python fixture evidence (4 accept / 26 reject); implementation parity is unverified.",
     sourcePath: "spec/registration-record.md",
   },
   {

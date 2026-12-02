@@ -32,8 +32,10 @@ sections:
           independent implementations (Rust and Go, hand-written lexers) as
           evidence that the specification can be implemented independently.
           Includes exact and normalized channels, local private catalogues, and
-          byte-identical comparison reports. Held-out corpus evaluation (M3) has
-          not been run yet.
+          byte-identical comparison reports. Held-out corpus evaluation (M3) is
+          now underway (starting from the {{fact:m3.repos}}-repository licensed
+          corpus and disjoint splits; pilot and held-out runs are in progress,
+          with no published recall or false-alarm results yet).
         sourcePath: ROADMAP.md
         anchor: later-profiles-and-sequence
       - kind: TypeScript and JavaScript
@@ -144,9 +146,19 @@ sections:
           and their fixtures are promoted, and disclosure review is closed.
           Independent Rust and Go offline-first registration (draft-5 plus
           §4.7 claims.aiUse and §9.1 tw1-) passes the recorded registration
-          fixture suite with zero divergences. The separate minimal-core
-          in-toto adapter has Python fixture evidence (4 accept / 26 reject);
-          implementation parity is unverified.
+          fixture suite with zero divergences. The hardened draft-5 contract
+          covers real-format offline RFC 3161 token verification (strict DER,
+          RSA PKCS #1 v1.5 + SHA-256, ESSCertID/ESSCertIDv2, critical
+          id-kp-timeStamping EKU, RFC {{fact:reg.rfc5280}} path validation,
+          fractional-second ceiling bounds, and cycle-safe RFC
+          {{fact:reg.rfc4998}} renewal), offline Bitcoin OpenTimestamps proof
+          verification (header-chain PoW linkage to a pinned genesis anchor and
+          checkpoint under the one-deep-attestation rule), single-signature
+          witness bundles checked against root anchors before signature
+          verification, two-pass key-event lifecycle rules, deterministic
+          refusal ordering, and explicit input/safety limits. The separate
+          minimal-core in-toto adapter has Python fixture evidence (4 accept /
+          26 reject); implementation parity is unverified.
           {{source:docs/release/conformance-matrix.md}}
         sourcePath: spec/registration-record.md
       - title: Review packets for licence and origin history

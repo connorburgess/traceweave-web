@@ -30,7 +30,7 @@ sections:
           Close when a decision record is committed — for example setting a
           false-alarm budget or choosing whether to omit embedding.
     countsHeading: Current gate counts
-    countsIntro: "Taken from published `roadmap-v2` commit `b2c0830ab52c9d37dae94f303d4dc76d9d5d0b06` (verified 2026-11-28; spec `main` remains at `7e30cb7`), {{source:ROADMAP.md#progress-count}}:"
+    countsIntro: "Taken from published `roadmap-v2` commit `4c410b8d219ce070bd7016badb6af0d586c2cd8d` (verified 2026-12-02; spec `main` remains at `7e30cb7`), {{source:ROADMAP.md#progress-count}}:"
     countsHeaders:
       - Gate group
       - Total
@@ -94,7 +94,11 @@ sections:
           Operational false-alarm budget ({{fact:m3.budget}} per repository
           search across {{fact:m3.negSearches}} held-out negative searches),
           licensed {{fact:m3.repos}}-repository corpus manifest, disjoint
-          splits, git-ancestor freeze check, and independent rerun.
+          splits, git-ancestor freeze check, and independent rerun. Execution is
+          now underway (corpus acquisition, licence recheck, eligibility, and
+          disjoint split checks verified; pilot and held-out runs in progress,
+          with no published recall or false-alarm results yet; M3.1–M3.6 remain
+          open).
       - id: M4
         name: Verify evidence
         gates: M4.1–M4.6
@@ -105,8 +109,14 @@ sections:
           decision and non-author commitment/disclosure review. Independent
           Rust and Go offline-first registration (draft-5 + §4.7 claims.aiUse +
           §9.1 tw1-) passes the recorded registration fixture suite with zero
-          divergences (all M4.1–M4.6 met). The separate minimal-core in-toto
-          adapter has Python fixture evidence (4 accept / 26 reject);
+          divergences (all M4.1–M4.6 met). The hardened draft-5 contract
+          covers real-format offline RFC 3161 and Bitcoin OpenTimestamps
+          verification (one-deep-attestation rule, fractional-second ceiling
+          bounds, cycle-safe renewal), single-signature witness bundles checked
+          against root anchors before signature checks, two-pass key-event
+          lifecycle rules with stripped-copy handling, deterministic refusal
+          ordering, and explicit input/safety limits. The separate minimal-core
+          in-toto adapter has Python fixture evidence (4 accept / 26 reject);
           implementation parity is unverified.
           {{source:docs/release/conformance-matrix.md}}
       - id: M5
@@ -123,7 +133,8 @@ sections:
           covers one synthetic Go fixture in stamped Rust and Go at dcaa0d4,
           spec pin 9cf78ee, under OS network denial after dependency fetch.
           Linux recipe execution is unverified; remote implementation access
-          was not tested. M3 stays held. Release approval and full
+          was not tested. M3 held-out evaluation is now underway (no published
+          results yet; M3.1–M3.6 remain open). Release approval and full
           implementation/Shelf conformance are not implied; see the
           [conformance matrix](spec:docs/release/conformance-matrix.md).
 
@@ -230,7 +241,9 @@ sections:
           planned. Its [prospective timing decision](spec:docs/decisions/web6-prospective-timing-2026-11-27.md)
           permits protocol preparation, not conformance execution, budget
           freeze or retrospective compliance. Native registration evidence is
-          private; no public native signing tool is announced. M3 stays held.
+          private; no public native signing tool is announced. M3 held-out
+          evaluation is now underway, with no published recall or false-alarm
+          results yet.
       - track: BIN, RES, STRUCT, KEYED
         scope: Binaries, resolver threat model, structural & keyed matching
         state: >-

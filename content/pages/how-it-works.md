@@ -24,7 +24,10 @@ sections:
       is accepted for the browser-tool page at published Shelf 4e092c8,
       not whole-domain sentence or runtime certification. Its local-registration
       wording qualifies selected-file processing and separate downloads/backups.
-      WEB.6 remains planned at the cited spec pin and M3 stays held.
+      WEB.6 remains planned at the cited spec pin; M3 held-out evaluation is now
+      underway (starting from the {{fact:m3.repos}}-repository licensed corpus
+      and disjoint splits, with pilot and held-out runs in progress and no
+      published recall or false-alarm results yet).
 
   - type: pipeline
     id: pipeline-heading
@@ -166,8 +169,9 @@ sections:
         statusTone: active
       - layer: Signed & timestamped records
         records: >-
-          DSSE / in-toto attestation, explicit trust policy, and optional RFC
-          3161 timestamp
+          DSSE / in-toto attestation, explicit trust policy, two-pass key-event
+          lifecycle, witness bundles, and offline RFC 3161 or Bitcoin
+          OpenTimestamps proof verification
         status: Working draft (all 6 of 6 M4 gates met)
         statusTone: active
       - layer: Origin & licence history

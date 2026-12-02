@@ -46,7 +46,10 @@ sections:
     outro: >-
       **Scope of this check:** implementation agreement measures determinism and
       contract conformance; real-world recall and false-alarm rates are measured
-      separately in the held-out evaluation (M3), which has not run yet. Its
+      separately in the held-out evaluation (M3), which is now underway (corpus
+      acquisition, licence recheck, eligibility, and disjoint split checks are
+      verified; pilot and held-out runs are in progress, with no published
+      recall or false-alarm results yet). Its
       operational false-alarm budget (gate `M3.0`) is **{{fact:m3.budget}}** per
       repository search across a {{fact:m3.repos}}-repository corpus
       ({{fact:m3.negSearches}} held-out negative searches, met when alarms are
@@ -219,14 +222,46 @@ sections:
         accept / 26 reject fixtures, plus non-author commitment/disclosure
         review). Independent Rust and Go offline-first registration (draft-5
         plus §4.7 `claims.aiUse` and §9.1 `tw1-` text references) passes the
-        recorded registration fixture suite with zero divergences. The
-        separate minimal-core in-toto adapter has Python fixture evidence;
+        recorded registration fixture suite with zero divergences. The separate
+        minimal-core in-toto adapter has Python fixture evidence;
         implementation parity is unverified.
         {{source:docs/release/conformance-matrix.md}}
         A signature authenticates the record bytes separately from any similarity comparison.
+      - >-
+        The hardened `draft-5` registration contract specifies real-format
+        offline verification for both RFC 3161 tokens (strict DER up to
+        {{fact:reg.maxDepth}} nesting levels, RSA PKCS #1 v1.5 + SHA-256 over
+        {{fact:reg.rsaMinBits}}–{{fact:reg.rsaMaxBits}}-bit keys, `ESSCertID` /
+        `ESSCertIDv2` signer binding, critical `id-kp-timeStamping` EKU, RFC
+        {{fact:reg.rfc5280}} path validation across up to
+        {{fact:reg.certListMax}} `certificates` entries and at most
+        {{fact:reg.pathMaxBelowRoot}} below root, exact fractional-second
+        `ceil(genTime + accuracy)` bounds with missing accuracy checked before
+        expiry, and cycle-safe RFC {{fact:reg.rfc4998}} renewal chains) and
+        Bitcoin OpenTimestamps proofs (header-chain PoW linkage to a pinned
+        genesis anchor and verifier checkpoint under the one-deep-attestation
+        rule, taking the earliest qualifying `blockTime` plus
+        {{fact:reg.otsMarginSeconds}} s within {{fact:reg.otsMaxOpsPerPath}}
+        ops/path, {{fact:reg.otsMaxMsgBytes}}-byte messages,
+        {{fact:reg.otsMaxSteps}} ops plus attestations, and
+        {{fact:reg.otsMaxProofBytes}} proof size). Witness bundles carry 1
+        signature with `root.anchorSha256` checked before signature
+        verification; key events (`retired`, `rotated`, `compromised`) evaluate
+        in two non-oscillating passes with stripped copies lending no proved
+        time; and verification enforces deterministic refusal ordering plus
+        input/safety caps ({{fact:reg.maxBundleMib}} MiB bundles,
+        {{fact:reg.maxPolicyMib}} MiB policies, {{fact:reg.maxRootCertKib}} KiB
+        root certificates, {{fact:reg.maxHeaderMib}} MiB header files,
+        1–{{fact:reg.maxSubjects}} subjects, 1–{{fact:reg.maxSigs}} signatures,
+        and up to {{fact:reg.maxWitnesses}} witnesses /
+        {{fact:reg.maxEvidences}} time evidences). Real-format tokens and
+        regtest header chains in `test-vectors/registration/` are local
+        test-only vectors; no external TSA, calendar, log, or witness was
+        contacted.
         {{source:research/experiment-checkpoint.md}} ·
         {{source:research/fragment-policy-checkpoint.md}} ·
         {{source:spec/registration-record.md}} ·
+        {{source:test-vectors/registration/README.md}} ·
         {{source:spec/trust-policy.md}} ·
         {{source:spec/attestations.md}}
     actions:

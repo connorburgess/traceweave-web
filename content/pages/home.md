@@ -36,9 +36,12 @@ sections:
       source code is working end to end across Go, Rust, TypeScript, JavaScript,
       and Python, alongside plain text (draft profiles implemented in both Rust
       and Go, with Stage-1 prose evaluation TXT.4 recorded as negative-result).
-      Offline-first registration records are implemented in both Rust and Go
-      (all 6 of 6 M4 gates met). Images have been measured in two studies; audio
-      and hosted timestamping remain planned. It is experimental and not yet
+      Offline-first registration records — including local timestamp-token and
+      Bitcoin OpenTimestamps proof verification, key-event lifecycle rules, and
+      witness bundles — are implemented in both Rust and Go (all 6 of 6 M4 gates
+      met). Images have been measured in two studies; held-out real-world code
+      corpus evaluation is now underway with no published results yet; audio and
+      hosted timestamping remain planned. It is experimental and not yet
       evaluated on real-world data.
     statusSources: >-
       Sources: {{source:README.md}} ·
@@ -111,13 +114,16 @@ sections:
         records facts. It leaves the judgments to people.
       items:
         - >-
-          **Working today, in draft:** fingerprint Go and Rust code on your own
-          machine, keep a private catalogue that holds no source text, and
-          produce comparison reports anyone can re-run.
+          **Working today, in draft:** fingerprint Go, Rust, TypeScript,
+          JavaScript, Python, and plain text on your own machine, keep a private
+          catalogue that holds no source text, and produce comparison reports
+          anyone can re-run.
         - >-
           **Also implemented, in draft:** offline-first signed registration in
-          Rust and Go, plus review-packet spec and CLI support. Obtaining
-          external timestamps remains separately gated.
+          Rust and Go (covering timestamp-token and Bitcoin OpenTimestamps proof
+          verification, witness bundles, and key-event lifecycle rules), plus
+          review-packet spec and CLI support. Obtaining external timestamps
+          remains separately gated.
         - >-
           **What you do with it is up to you.** Traceweave produces checkable
           facts about your work. It does not lock content, and it does not make
@@ -176,7 +182,7 @@ sections:
           Later-profile and release gates met ({{fact:roadmap.later.open}} open,
           {{fact:roadmap.later.negativeResult}} negative-result)
       - value: "0 / 1"
-        label: Held-out real-world corpus evaluation run (pending)
+        label: Held-out real-world corpus evaluation run (underway; no published results yet)
     actions:
       - label: View roadmap and gates
         href: /roadmap

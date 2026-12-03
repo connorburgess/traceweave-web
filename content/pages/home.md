@@ -7,7 +7,7 @@ description: >-
 canonical: /
 sections:
   - type: hero
-    heading: Recognise your own work when it turns up somewhere else.
+    heading: Recognise your own work when it turns up somewhere.
     leads:
       - >-
         Traceweave is an open specification for recognising your own work when
@@ -48,6 +48,7 @@ sections:
       {{source:ROADMAP.md#pilot-languages|ROADMAP.md#pilot-languages}} ·
       {{source:ROADMAP.md#later-profiles-and-sequence|ROADMAP.md#later-profiles-and-sequence}}
 
+
   - type: workflow
     id: workflow-heading
     eyebrow: How it works
@@ -61,7 +62,6 @@ sections:
       exercises this pipeline end to end today.
     linkText: Walk through a real published example
     linkHref: /how-it-works
-
   - type: evidence-scope
     id: scope-heading
     eyebrow: Evidence and scope

@@ -14,8 +14,8 @@ sections:
         it turns up somewhere else, and for producing evidence of the match that
         anyone can re-run and check.
       - >-
-        It is designed to cover any kind of work: source code, writing, images
-        and audio. One shared evidence format sits underneath, with a profile
+        Today it works on source code and plain-text writing; images and audio
+        are research. One shared evidence format sits underneath, with a profile
         for each medium. The default local comparison workflow keeps content on
         your machine and compares fingerprints locally.
     actions:
@@ -34,9 +34,10 @@ sections:
     statusLabel: "Where it stands today:"
     statusBody: >-
       Traceweave compares source code in Go, Rust, TypeScript, JavaScript and
-      Python, and plain text. Two independent implementations, in Go and Rust,
-      reproduce the published test vectors byte for byte. It can also create and check
-      signed registration records offline. Images and audio are still research.
+      Python, and plain-text writing. Two independent implementations, in Go and Rust,
+      reproduce the published test vectors byte for byte. It can also create
+      and check signed registration records offline. Images and audio are
+      research.
       It is experimental and not yet evaluated on real-world data.
     statusSources: >-
       Sources: {{source:README.md}} ·

@@ -43,5 +43,6 @@ copyrightLine: © 2026 Seatbelt Labs
 licenceLine: >-
   Prose licensed under [CC BY 4.0](spec:LICENSES/CC-BY-4.0.txt). Code, schemas,
   and test vectors licensed under [Apache-2.0](spec:LICENSES/Apache-2.0.txt).
-  Static site · No tracking, cookies, or third-party scripts.
+  Static site · Uses Vercel Analytics and Speed Insights, Google Analytics,
+  Microsoft Clarity and Cloudflare Web Analytics.
 ---

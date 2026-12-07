@@ -1,143 +1,114 @@
 ---
 title: Evidence and limits
 description: >-
-  Measured results and documented boundaries for Traceweave's independent
-  implementations, its token-winnowing matching and its signed registration
-  records.
+  What a Traceweave result does and does not show, what has been tested, and
+  the figures behind it.
 canonical: /evidence
 sections:
   - type: page-header
     eyebrow: Evidence and limits
-    heading: Measured results and documented boundaries
+    heading: What a result means, and what has been tested
     lead: >-
-      Every figure on this page links directly to its committed record in the
-      published specification repository. A match is a lead for human review,
-      not a verdict: it does not show ownership, authorship or copying, and
-      finding no match does not show that reuse did not happen.
+      Plain answers first, then the figures. Every figure links to its record
+      in the published specification.
+
+  - type: prose-section
+    id: summary-heading
+    eyebrow: In short
+    heading: What the results mean for you
+    paragraphs:
+      - >-
+        **A match is a lead, not a verdict.** It shows that two files share
+        material. It does not show who owns it, who wrote it, or that anyone
+        copied it. Finding no match does not prove that nothing was reused.
+      - >-
+        **What has been tested.** Traceweave's Go and Rust implementations
+        were written separately, and they give exactly the same results across
+        millions of test cases. That shows the specification is precise enough
+        to build twice. It does not show how often matching finds real reuse:
+        Traceweave has not been evaluated on real-world data.
+      - >-
+        **What hides a copy.** Light rewriting, reordering, restructuring,
+        paraphrasing and translating into another language can all stop a
+        match.
+      - >-
+        **What a signed record shows.** It shows which key signed a statement
+        about which exact file. It does not prove who holds the key. On its
+        own it does not prove when the work was made, and anyone who has a copy
+        can register it, so registering first is not the same as creating
+        first.
 
   - type: stat-section
     id: determinism-heading
     tight: true
-    eyebrow: 1 · Independent implementations
-    heading: Two independent implementations agree across test suites
+    eyebrow: Figures · Two implementations
+    heading: The two implementations agree
     intro: >-
-      As evidence that the specification can be implemented independently,
-      separate Rust and Go implementations with hand-written lexers were built
-      and cross-checked offline across synthetic and differential test suites.
-      The implementations are not yet public.
+      Traceweave has two implementations, one in Go and one in Rust, written
+      separately and checked against each other offline. They are not yet
+      public.
     columns: 4
     stats:
       - value: "{{fact:i1.cases}}"
         label: >-
-          Differential extraction cases agreeing ({{fact:i1.divergences}}
-          divergence classes, {{fact:i1.vectors}} vectors,
-          {{fact:i1.determinism}} determinism checks)
+          Test inputs turned into fingerprints with identical results in both
+          ({{fact:i1.divergences}} differences, {{fact:i1.vectors}} published
+          tests passed, {{fact:i1.determinism}} repeat runs)
       - value: "{{fact:i2.reports}}"
         label: >-
-          Canonical report bodies byte-identical across Rust, Go, and a
-          clean-room re-implementation
+          Comparison reports identical, byte for byte, across Go, Rust and a
+          third, independent rewrite
       - value: "{{fact:i2.cases}}"
         label: >-
-          Differential comparison cases agreeing (plus {{fact:i2.cleanRoom}}
-          clean-room generated pairs)
+          Comparison cases with matching results (plus {{fact:i2.cleanRoom}}
+          generated pairs checked against the independent rewrite)
       - value: 0 files
         label: >-
-          Written inside git checkouts by default
-          ({{fact:i2.faultChecks}} atomic fault-injection checks per
-          implementation)
+          Written inside your project folders by default
+          ({{fact:i2.faultChecks}} crash-safety checks per implementation)
     outro: >-
-      **Scope of this check:** implementation agreement measures determinism
-      and conformance to the specification. It does not measure how often
-      matching finds real reuse or raises false alarms, and no such rates are
-      claimed.
-      {{source:research/reviews/implementation-merge-i1-review.md|Extraction agreement review}} ·
+      These figures show that the two implementations agree. They don't show
+      how often matching finds real reuse.
+      {{source:research/reviews/implementation-merge-i1-review.md|Fingerprint agreement review}} ·
       {{source:research/reviews/implementation-merge-i2-review.md|Comparison agreement review}}
 
   - type: prose-section
     id: prior-art-heading
-    eyebrow: 2 · Matching baseline
-    heading: "Token winnowing: locality and edit boundaries"
+    eyebrow: Figures · Matching limits
+    heading: How much unchanged text a match needs
     paragraphs:
       - >-
-        The baseline comparison builds on winnowing (Schleimer, Wilkerson, and
-        Aiken, SIGMOD {{fact:winnow.year}}), pairing established fingerprinting
-        prior art with a deterministic, cross-implementation evidence contract.
+        Matching builds on a well-known technique called winnowing (Schleimer,
+        Wilkerson and Aiken, {{fact:winnow.year}}). With the current settings,
+        the smallest match Traceweave reports is {{fact:winnow.min}} tokens
+        (words or symbols) in a row, and any unchanged stretch of
+        {{fact:winnow.run}} tokens is always picked up.
       - >-
-        At the current experimental parameters (`k = {{fact:we.k}}`, `window =
-        {{fact:we.window}}`, `minRegionDistinctHashes =
-        {{fact:we.minRegionDistinctHashes}}`), locality covers any unchanged run
-        of at least {{fact:winnow.run}} tokens (`k + w − 1`), the smallest
-        reportable match is {{fact:winnow.min}} tokens, and a merged match
-        across two windows needs {{fact:winnow.merged}} unchanged tokens.
-        Inserting a single token every `k − 1` tokens breaks every
-        {{fact:we.k}}-token window, so light rewriting, statement reordering,
-        refactoring, paraphrasing, and cross-language ports fall outside k-gram
-        matching. {{source:research/lanes/11-report-audit.md|Report audit}} ·
-        {{source:spec/extraction.md#8-winnowing-selection}}
+        Inserting one extra token every few tokens is enough to break
+        matching. That is why light rewriting, reordering, restructuring,
+        paraphrasing and translation are not found.
+        {{source:research/lanes/11-report-audit.md|Report audit}} ·
+        {{source:spec/extraction.md#8-winnowing-selection|Technical details}}
 
   - type: prose-section
     id: signing-heading
-    eyebrow: 3 · Signed registration records
-    heading: Signatures, commitments and offline verification
+    eyebrow: Figures · Signed records
+    heading: Signed records check out across implementations
     paragraphs:
       - >-
-        Offline interoperability harnesses passed **{{fact:m4.dsseOutcomes}}**
-        DSSE outcomes across all four Go/Rust producer/consumer pairs on the
-        {{fact:m4.stmtBytes}} example statement and
-        **{{fact:m4.commitOutcomes}}** native commitment outcomes across
-        independent Go and Rust implementations ({{fact:m4.totalOutcomes}} total
-        signing-policy outcomes).
+        Records signed by the Go implementation verify in the Rust one, and the
+        other way round: **{{fact:m4.dsseOutcomes}}** signing checks passed
+        across all four pairings. **{{fact:m4.commitOutcomes}}** checks of
+        catalogue commitments (a way to lock in a catalogue without revealing
+        it) also agreed, {{fact:m4.totalOutcomes}} checks in total.
       - >-
-        The registration and trust-policy specifications
-        (`spec/registration-record.md`, `spec/trust-policy.md`) come with
-        published fixtures in `test-vectors/registration/` and
-        `test-vectors/intoto-adapter/` (4 accept / 26 reject), checked by the
-        specification's validator. Independent Rust and Go offline registration
-        passes the registration fixture suite with zero divergences.
-        {{source:docs/release/conformance-matrix.md}}
-      - >-
-        The registration format specifies offline verification for both RFC
-        3161 tokens (strict DER up to {{fact:reg.maxDepth}} nesting levels, RSA
-        PKCS #1 v1.5 + SHA-256 over
-        {{fact:reg.rsaMinBits}}–{{fact:reg.rsaMaxBits}}-bit keys, `ESSCertID` /
-        `ESSCertIDv2` signer binding, critical `id-kp-timeStamping` EKU, RFC
-        {{fact:reg.rfc5280}} path validation across up to
-        {{fact:reg.certListMax}} `certificates` entries and at most
-        {{fact:reg.pathMaxBelowRoot}} below root, exact fractional-second
-        `ceil(genTime + accuracy)` bounds with missing accuracy checked before
-        expiry, and cycle-safe RFC {{fact:reg.rfc4998}} renewal chains) and
-        Bitcoin OpenTimestamps proofs (header-chain PoW linkage to a pinned
-        genesis anchor and verifier checkpoint under the one-deep-attestation
-        rule, taking the earliest qualifying `blockTime` plus
-        {{fact:reg.otsMarginSeconds}} s within {{fact:reg.otsMaxOpsPerPath}}
-        ops/path, {{fact:reg.otsMaxMsgBytes}}-byte messages,
-        {{fact:reg.otsMaxSteps}} ops plus attestations, and
-        {{fact:reg.otsMaxProofBytes}} proof size). Witness bundles carry 1
-        signature with `root.anchorSha256` checked before signature
-        verification; key events (`retired`, `rotated`, `compromised`) evaluate
-        in two non-oscillating passes with stripped copies lending no proved
-        time; and verification enforces deterministic refusal ordering plus
-        input/safety caps ({{fact:reg.maxBundleMib}} MiB bundles,
-        {{fact:reg.maxPolicyMib}} MiB policies, {{fact:reg.maxRootCertKib}} KiB
-        root certificates, {{fact:reg.maxHeaderMib}} MiB header files,
-        1–{{fact:reg.maxSubjects}} subjects, 1–{{fact:reg.maxSigs}} signatures,
-        and up to {{fact:reg.maxWitnesses}} witnesses /
-        {{fact:reg.maxEvidences}} time evidences). Real-format tokens and
-        regtest header chains in `test-vectors/registration/` are local
-        test-only vectors; no external TSA, calendar, log, or witness was
-        contacted.
-        {{source:spec/registration-record.md}} ·
-        {{source:test-vectors/registration/README.md}} ·
-        {{source:spec/trust-policy.md}} ·
-        {{source:spec/attestations.md}}
-      - >-
-        A signature authenticates a record; it does not make a similarity claim
-        true. A registration shows that the named bytes existed and that a key
-        signed a statement naming them. Only valid time evidence accepted under
-        your trust policy bounds when that happened, and anyone who obtains a
-        copy can register it, so first to register is not first to create.
+        Both implementations pass the published registration tests with no
+        differences. Time evidence from a timestamp authority or from Bitcoin
+        (OpenTimestamps) can be checked offline. The exact rules and limits are
+        in the {{source:spec/registration-record.md|registration specification}}.
+        {{source:docs/release/conformance-matrix.md|Conformance matrix}}
     actions:
-      - label: Read the specification on docs.traceweave.org
+      - label: Technical documentation
         href: "docs:"
         variant: primary
       - label: Roadmap

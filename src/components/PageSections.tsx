@@ -125,6 +125,39 @@ export function PageSections({ sections }: { sections: readonly PageSection[] })
               </section>
             );
 
+          case "try-shelf":
+            return (
+              <section key={key} className="section" aria-labelledby={section.id}>
+                <div className="container">
+                  <div className={section.image ? "grid-2" : undefined}>
+                    <div>
+                      <h2 id={section.id}>
+                        <RichText text={section.heading} />
+                      </h2>
+                      <p className="prose">
+                        <RichText text={section.intro} />
+                      </p>
+                      <ul className="clean-list">
+                        {section.items.map((item, iIdx) => (
+                          <li key={iIdx}>
+                            <RichText text={item} />
+                          </li>
+                        ))}
+                      </ul>
+                      <ActionLinks actions={section.actions} />
+                    </div>
+                    {section.image ? (
+                      <SpecimenPicture
+                        base={section.image.base}
+                        alt={section.image.alt}
+                        sizes="(max-width: 860px) 100vw, 50vw"
+                      />
+                    ) : null}
+                  </div>
+                </div>
+              </section>
+            );
+
           case "workflow":
             return (
               <section key={key} className="section-tight" aria-labelledby={section.id}>
@@ -239,39 +272,6 @@ export function PageSections({ sections }: { sections: readonly PageSection[] })
               </section>
             );
 
-          case "pipeline":
-            return (
-              <section key={key} className="section-tight" aria-labelledby={section.id}>
-                <div className="container">
-                  <h2 id={section.id}>
-                    <RichText text={section.heading} />
-                  </h2>
-                  <WorkflowDiagram />
-
-                  <div className="grid-3" style={{ marginTop: "1.25rem" }}>
-                    {section.stages.map((stage) => (
-                      <div key={stage.title} className="card">
-                        {stage.eyebrow ? <div className="eyebrow">{stage.eyebrow}</div> : null}
-                        <h3>{stage.title}</h3>
-                        {stage.paragraphs?.map((para, pIdx) => (
-                          <p
-                            key={pIdx}
-                            style={
-                              pIdx === (stage.paragraphs?.length ?? 0) - 1
-                                ? { marginBottom: 0 }
-                                : undefined
-                            }
-                          >
-                            <RichText text={para} />
-                          </p>
-                        ))}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </section>
-            );
-
           case "worked-example":
             return (
               <section key={key} className="section" aria-labelledby={section.id}>
@@ -308,39 +308,6 @@ export function PageSections({ sections }: { sections: readonly PageSection[] })
                         <code>{WORKED_EXAMPLE.candidate.code}</code>
                       </pre>
                     </div>
-                  </div>
-
-                  <h3 style={{ marginTop: "1rem" }}>{section.reportHeading}</h3>
-                  <div className="table-wrap">
-                    <table>
-                      <thead>
-                        <tr>
-                          {section.tableHeaders.map((hdr) => (
-                            <th key={hdr} scope="col">
-                              {hdr}
-                            </th>
-                          ))}
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <tr>
-                          <td className="mono">exact</td>
-                          <td className="mono">{WORKED_EXAMPLE.exact.outcome}</td>
-                          <td className="num">{WORKED_EXAMPLE.exact.referenceInCandidate}</td>
-                          <td className="num">{WORKED_EXAMPLE.exact.jaccard}</td>
-                          <td className="mono">{WORKED_EXAMPLE.exact.referenceSpan}</td>
-                          <td className="mono">{WORKED_EXAMPLE.exact.candidateSpan}</td>
-                        </tr>
-                        <tr>
-                          <td className="mono">normalized</td>
-                          <td className="mono">{WORKED_EXAMPLE.normalized.outcome}</td>
-                          <td className="num">{WORKED_EXAMPLE.normalized.referenceInCandidate}</td>
-                          <td className="num">{WORKED_EXAMPLE.normalized.jaccard}</td>
-                          <td className="mono">{WORKED_EXAMPLE.normalized.referenceSpan}</td>
-                          <td className="mono">{WORKED_EXAMPLE.normalized.candidateSpan}</td>
-                        </tr>
-                      </tbody>
-                    </table>
                   </div>
 
                   <div className="card-muted">
@@ -520,7 +487,7 @@ export function PageSections({ sections }: { sections: readonly PageSection[] })
                         <div className="card-title-row">
                           <h3 style={{ marginBottom: 0 }}>{cap.title}</h3>
                           <span className="badge mono">
-                            {cap.gates ? `${cap.status} · ${cap.gates}` : cap.status}
+                            {cap.status}
                           </span>
                         </div>
                         <p style={{ marginBottom: "0.65rem" }}>

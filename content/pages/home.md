@@ -1,154 +1,158 @@
 ---
-title: Traceweave — Open specification for checkable content reuse evidence
+title: Traceweave — Check whether your work was reused
 description: >-
-  Traceweave is an open specification for recognising your own work when it
-  turns up somewhere else, and for producing evidence of the match that anyone
-  can re-run and check.
+  Check whether your work was reused, and get evidence anyone can verify.
+  Register any file with a signed record, compare code or plain text to see
+  the passages they share, and re-run any check to get the same result.
 canonical: /
 sections:
   - type: hero
-    heading: Recognise your own work when it turns up somewhere.
+    heading: Check whether your work was reused, and get evidence anyone can verify.
     leads:
       - >-
-        Traceweave is an open specification for recognising your own work when
-        it turns up somewhere else, and for producing evidence of the match that
-        anyone can re-run and check.
+        Register any file with a signed record. Compare code or plain text to
+        see the passages they share. Anyone can re-run the check and get the
+        same result.
       - >-
-        Today it works on source code and plain-text writing. One shared
-        evidence format sits underneath, with a profile for each content type.
-        Fingerprinting and comparison run on your own machine, and
-        [Shelf](https://shelf.traceweave.org) lets you register, verify,
-        fingerprint and compare in your browser.
+        **Start in three steps:** open [Shelf](https://shelf.traceweave.org)
+        in your browser, register a work, then compare it with a file you
+        think reused it. Traceweave does not search the web for copies; you
+        bring the file you want to check.
     actions:
+      - label: Open Shelf
+        href: https://shelf.traceweave.org
+        variant: primary
       - label: How it works
         href: /how-it-works
-        variant: primary
+        variant: secondary
       - label: Read the docs
         href: "docs:"
         variant: secondary
-      - label: Specification repository
-        href: "spec-repo:"
-        variant: secondary
-      - label: Open Shelf
-        href: https://shelf.traceweave.org
-        variant: secondary
     statusLabel: "Where it stands today:"
     statusBody: >-
-      Traceweave compares source code in Go, Rust, TypeScript, JavaScript and
-      Python, and plain-text writing. Two independent implementations, in Go
-      and Rust, reproduce the published test vectors byte for byte; they are
-      not yet public. It can also create and check signed registration records
-      offline.
+      Comparison works on code in Go, Rust, TypeScript, JavaScript and Python,
+      and on plain-text writing. Traceweave has two separately written
+      implementations, in Go and Rust, that give exactly the same results on
+      the published tests; they are not yet public.
       It is experimental and not yet evaluated on real-world data.
     statusSources: >-
       Source: {{source:README.md}} · Planned work is on the
       [roadmap](/roadmap).
 
+  - type: try-shelf
+    id: shelf-heading
+    heading: Try it in your browser
+    intro: >-
+      [Shelf](https://shelf.traceweave.org) is a free tool that runs in your
+      browser; your files stay on your device.
+    items:
+      - >-
+        **Register your work:** get a signed record that names the exact file.
+      - >-
+        **Keep your records on your shelf:** your records are stored in your
+        browser, and you can download backups.
+      - >-
+        **Compare code or text:** see the passages two sets of files share.
+    actions:
+      - label: Open Shelf
+        href: https://shelf.traceweave.org
+        variant: primary
 
   - type: workflow
     id: workflow-heading
     eyebrow: How it works
-    heading: Three steps in the default local workflow
+    heading: Fingerprint, keep it private, compare
     intro: >-
-      A profile for each content type extracts fingerprints on your machine into a
-      private catalogue that holds no raw content. Comparing catalogues
-      produces a report that anyone with the same inputs can reproduce.
-    linkText: Walk through a real published example
+      Traceweave turns your files into fingerprints on your own machine. It
+      keeps them in a private catalogue that holds none of your actual
+      content. Comparing two catalogues gives a report of where they match,
+      and anyone with the same inputs can re-run it.
+    linkText: See a real example
     linkHref: /how-it-works
   - type: evidence-scope
     id: scope-heading
-    eyebrow: Evidence and scope
-    heading: What a comparison records
+    eyebrow: What you get
+    heading: What a result shows, and what it doesn't
     intro: >-
-      Traceweave records technical similarity separately from timestamps,
-      signatures, and human origin review so each piece of evidence can be
-      checked on its own terms.
+      Each kind of evidence is kept separate, so you can check each one on its
+      own.
     cards:
-      - title: What it records
-        badge: Checkable output
+      - title: What a report tells you
+        badge: Can be re-checked
         badgeTone: active
         items:
           - >-
-            **Shared fingerprints:** exact and normalized token matches between
-            a candidate and your private reference catalogue.
+            **Shared passages:** which parts of another file match your work,
+            even when names in code were changed.
           - >-
-            **Exact byte coordinates:** half-open UTF-8 byte spans in both the
-            reference and candidate where matching regions sit.
+            **Exactly where:** the position of each match in both files.
           - >-
-            **Fragment and whole-file counts:** directional fragment containment
-            reported alongside whole-file Jaccard similarity so a small matching
-            region stays visible inside a larger file.
+            **How much:** how much of your work appears in the other file,
+            shown apart from how alike the two files are overall, so a small
+            copied part is not lost inside a large file.
           - >-
-            **Reproducible reports:** canonical report bytes and a SHA-256
-            digest that another party holding the same catalogues and
-            configuration can re-run and verify.
-      - title: Where matching stops
-        badge: Scope boundary
+            **The same answer for everyone:** anyone with the same inputs can
+            re-run the comparison and get an identical report.
+      - title: Where it stops
+        badge: Limits
         badgeTone: default
         items:
           - >-
-            **Shared content, not chronology:** a match shows overlapping
-            material; a fingerprint made today says nothing about when a version
-            existed.
+            **Not who was first:** a match shows shared material. It says
+            nothing about when either version was made.
           - >-
-            **Rewriting and edits:** token matching builds on established prior
-            art and light rewriting defeats it; no match means insufficient
-            matching evidence rather than absence of reuse.
+            **Not rewrites:** light rewriting, reordering or paraphrasing can
+            hide a copy. No match does not mean nothing was reused.
     provenance:
-      heading: Built for provenance
+      heading: Facts, not verdicts
       lead: >-
-        Traceweave records profile-specific similarity in checkable reports; it
-        does not establish an original, authorship, ownership or copying. It
-        records facts. It leaves the judgments to people.
+        Traceweave reports what matches. It does not decide ownership,
+        authorship, copying or permission. That is left to people.
       items:
         - >-
-          **Compare on your own machine:** fingerprint your work, keep a private
-          catalogue that holds no source text, and produce comparison reports
-          anyone can re-run.
+          **Compare on your own machine:** your work is not uploaded. The
+          catalogue holds fingerprints, not your text, but someone holding it
+          could test guesses against it, so keep it as private as the work.
         - >-
-          **Sign a record of your work:** create a signed registration record
-          offline and verify it later, including any timestamp proofs attached
-          to it, without publishing an identity.
+          **Sign a record of your work:** create a signed record of a file and
+          check it later, offline, without publishing who you are. A
+          signature shows which key signed; on its own it does not prove who
+          made the work or when.
         - >-
-          **Keep origin notes separate:** a review record links origin and
-          licence notes to a report, so facts stay apart from human judgment.
+          **Keep review notes separate:** notes about origin and licences
+          live in their own record, apart from the comparison.
         - >-
-          **What you do with it is up to you.** Traceweave produces checkable
-          facts about your work. It does not lock content, and it does not make
-          the call on ownership or permission.
+          **What you do with it is up to you.** Traceweave does not lock your
+          content or decide who may use it.
       footer: >-
-        [See what has been measured](/evidence) · {{source:spec/core.md}} ·
-        {{source:spec/threat-model.md}}
+        [What has been tested](/evidence) ·
+        {{source:spec/threat-model.md|What can go wrong (threat model)}}
 
   - type: audience
     id: audience-heading
-    eyebrow: Use cases
-    heading: Who Traceweave is built for
+    eyebrow: Who it's for
+    heading: Who Traceweave is for
     intro: >-
-      The specification's use cases are documented in
-      {{source:docs/use-cases.md}}.
+      More examples are in the {{source:docs/use-cases.md|use-case guide}}.
     cards:
-      - role: Software maintainers
+      - role: Developers and maintainers
         summary: >-
-          Locate fragments of reference source code inside a local candidate
-          project, with exact byte spans and fragment containment reported
-          separately from whole-file similarity.
-      - role: Origin & licence reviewers
+          Check whether parts of your code appear inside another project, and
+          see exactly where.
+      - role: Writers and creators
         summary: >-
-          Pair technical match regions with separate origin records and archived
-          licence notices so provenance facts stay distinct from human review.
-      - role: Creators keeping private records
+          Keep a signed record of your work, and compare text against it,
+          without uploading it anywhere.
+      - role: Licence and origin reviewers
         summary: >-
-          Keep local fingerprint catalogues and exact-byte commitments on your
-          own machine without uploading work or publishing an identity.
-      - role: Auditors & recipients
+          Get the matching passages, then add your own origin and licence notes
+          in a separate record.
+      - role: Anyone who receives a report
         summary: >-
-          Re-run the report computation from the same catalogues and pinned
-          configuration bytes. Checking spans against the original content
-          also requires those original bytes.
-      - role: Researchers & implementers
+          Re-run the comparison yourself and get the same result. To look at
+          the matching text itself, you also need the original files.
+      - role: Tool builders
         summary: >-
-          Check an implementation against the published schemas and test
-          vectors, each with an independent checker, and build your own from
-          the open specification.
+          Build your own implementation from the open specification and check
+          it against the published tests.
 ---

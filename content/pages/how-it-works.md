@@ -1,182 +1,114 @@
 ---
 title: How it works
 description: >-
-  Plain-language walkthrough of Traceweave token extraction, private local
-  catalogues, deterministic comparison reports, and a worked example from the
-  published test vectors.
+  How Traceweave fingerprints your code or text, compares fingerprints to find
+  shared passages, and lets anyone re-run the check, with a real example.
 canonical: /how-it-works
 sections:
   - type: page-header
     eyebrow: How it works
-    heading: From local files to a deterministic, byte-identical comparison report
+    heading: Fingerprint, compare, and let anyone re-check
     lead: >-
-      Traceweave puts one shared evidence format underneath profile-specific
-      extractors. In the default local comparison workflow, content stays on
-      your machine; anyone with the same catalogues and configuration can
-      reproduce the canonical report body. [Shelf](https://shelf.traceweave.org)
-      offers the same steps in a browser: fingerprint files, compare
-      catalogues and replay a report to check that it reproduces. It can also
-      register a work and verify a registration, offline. Replaying a
-      report recomputes the comparison; checking matched spans against the
-      original content still requires those original bytes.
-
-  - type: pipeline
-    id: pipeline-heading
-    heading: The Go and Rust token-profile pipeline
-    stages:
-      - eyebrow: Stage 1
-        title: Extract fingerprints
-        paragraphs:
-          - >-
-            For the Go and Rust token profiles, a lexer scans UTF-8 input bytes
-            with pinned `Unicode {{fact:spec.unicodeVersion}}` tables — no parser,
-            compiler, or
-            network access. It produces two streams: an **exact** channel
-            keeping names and literals, and a **normalized** channel clearing
-            identifier and literal values so simple renaming still aligns.
-          - >-
-            Overlapping token k-grams are hashed to {{fact:spec.hashBits}}
-            SHA-256 prefixes and selected with rightmost-minimum winnowing.
-            Every fingerprint keeps its original half-open UTF-8 byte span.
-            {{source:spec/extraction.md}}
-      - eyebrow: Stage 2
-        title: Build a private catalogue
-        paragraphs:
-          - >-
-            Selected fingerprints, artifact SHA-256 digests, and the exact
-            extraction configuration bytes are serialized into a canonical JSON
-            catalogue. Source text, token strings, and file paths are discarded.
-          - >-
-            Catalogues are stored outside git working trees by default. Because
-            hashes are unkeyed, someone holding a catalogue can still test
-            guessed code against it — so catalogues are treated as private
-            material. {{source:spec/catalogue-report.md#35-not-stored}}
-      - eyebrow: Stage 3
-        title: Compare and report
-        paragraphs:
-          - >-
-            Comparison reads only the reference catalogue, candidate catalogue,
-            optional boilerplate-suppression catalogue, and comparison
-            configuration bytes. It never reads source text.
-          - >-
-            Matching hashes on a consistent offset diagonal merge into regions
-            when their reference-position gap is at most `mergeGap`, and become
-            reportable once they reach `minRegionDistinctHashes` distinct
-            non-common hashes.
-            {{source:spec/catalogue-report.md#5-comparison-algorithm-traceweave-seed-merge-draft-2}}
+      Traceweave makes a fingerprint of your code or text on your own machine.
+      It compares fingerprints to find the passages two files share. Anyone
+      with the same inputs can re-run the comparison and get exactly the same
+      answer.
+    body: >-
+      You can try each step in [Shelf](https://shelf.traceweave.org), in your
+      browser: fingerprint files, compare them, replay a report to check it,
+      register a work and verify a registration. Replaying a report re-runs
+      the comparison; to look at the matching text itself, you also need the
+      original files. The technical details are in the
+      [documentation](docs:).
 
   - type: worked-example
     id: example-heading
-    eyebrow: Worked example from published test vectors
-    heading: "Finding a small Go function inside a larger file (`{{fact:we.vectorId}}`)"
+    eyebrow: A real example
+    heading: Finding a small function inside a larger file
     intro: >-
-      This example comes verbatim from the published matching vectors
-      ({{source:test-vectors/matching/extraction-go.json}} and
-      {{source:test-vectors/matching/example-report.json}}). Both files are
-      extracted under `{{fact:we.profile}}` `{{fact:we.profileVersion}}` with
-      `k = {{fact:we.k}}` and `window = {{fact:we.window}}`, and compared with
-      `minRegionDistinctHashes = {{fact:we.minRegionDistinctHashes}}` and
-      `mergeGap = {{fact:we.mergeGap}}`.
-    referenceTitle: "Reference: `{{fact:we.ref.id}}`"
+      This example comes from the
+      {{source:test-vectors/matching/example-report.json|published tests}}.
+      The file on the left is a short Go function. The file on the right
+      contains the same function, with other code around it.
+    referenceTitle: "Your work: `{{fact:we.ref.id}}`"
     referenceMeta: >-
-      {{fact:we.ref.tokenCount}} tokens · {{fact:we.ref.exactFingerprints}}
-      exact fingerprints · {{fact:we.ref.normalizedFingerprints}} normalized
-      fingerprints
-    candidateTitle: "Candidate: `{{fact:we.cand.id}}`"
+      {{fact:we.ref.tokenCount}} tokens (words and symbols)
+    candidateTitle: "The file you are checking: `{{fact:we.cand.id}}`"
     candidateMeta: >-
-      {{fact:we.cand.tokenCount}} tokens · {{fact:we.cand.exactFingerprints}}
-      exact fingerprints · {{fact:we.cand.normalizedFingerprints}} normalized
-      fingerprints
-    reportHeading: What the canonical report records
-    tableHeaders:
-      - Channel / mode
-      - Outcome
-      - Reference in candidate
-      - Whole-file Jaccard
-      - Reference byte span
-      - Candidate byte span
+      {{fact:we.cand.tokenCount}} tokens (words and symbols)
     calloutParagraphs:
       - >-
-        **Why two metrics matter:** in the exact channel, every fingerprint from
-        `{{fact:we.ref.id}}` appears inside `{{fact:we.cand.id}}`
-        (**{{fact:we.exact.referenceInCandidate}}** directional containment),
-        while whole-file Jaccard similarity is only
-        **{{fact:we.exact.jaccard}}** because `{{fact:we.cand.id}}` has
-        surrounding code. Reporting raw unreduced fractions keeps the small
-        copied fragment visible.
+        **What Traceweave found:** {{fact:we.exact.referenceInCandidate}} of
+        the small file's fingerprints appear in the larger file. Across both
+        whole files the overlap is only {{fact:we.exact.jaccard}}, because the
+        larger file has other code around it. Traceweave reports both numbers,
+        so a small copied part is not lost inside a large file.
       - >-
-        **Canonical digest:** the RFC 8785 canonical report body hashes to
-        {{code:we.bodySha256}}. As evidence that the specification can be
-        implemented independently, both the Rust and Go implementations emit
-        those exact deterministic, byte-identical report bytes for this vector.
-    companionsHeading: Two companion cases from the same vector set
+        **The same answer for everyone:** the Go and Rust implementations
+        produce the identical report for this example, down to its digest
+        {{code:we.bodySha256}}.
+    companionsHeading: Two more cases from the same tests
     companions:
-      - title: go-renamed
-        titleMono: true
-        badge: Identifiers changed
+      - title: Names changed
+        badge: Still matched
+        badgeTone: active
+        paragraphs:
+          - >-
+            The variables and the function are renamed. An exact comparison
+            finds nothing ({{fact:we.renamed.exact}}), but a second comparison
+            that ignores names still matches ({{fact:we.renamed.norm}}).
+            {{source:test-vectors/matching/matching.json|Source}}
+      - title: Written separately
+        badge: No match
         badgeTone: default
         paragraphs:
           - >-
-            When variable and function names are renamed, the `exact` channel
-            reports `no-shared-fingerprints` ({{fact:we.renamed.exact}}), while
-            the `normalized` channel still matches ({{fact:we.renamed.norm}}).
-            {{source:test-vectors/matching/matching.json}}
-      - title: go-independent-same-task
-        titleMono: true
-        badge: Independent control
-        badgeTone: default
-        paragraphs:
-          - >-
-            When someone writes a separate solution to the same summing task,
-            `exact` reports `no-shared-fingerprints` ({{fact:we.indep.exact}})
-            and `normalized` reports `below-minimum-evidence`
-            ({{fact:we.indep.norm}} split across single-hash regions).
-            {{source:test-vectors/matching/matching.json}}
+            Someone writes their own solution to the same task. The exact
+            comparison finds nothing ({{fact:we.indep.exact}}), and the
+            name-ignoring comparison finds too little to report
+            ({{fact:we.indep.norm}}, in scattered single pieces).
+            {{source:test-vectors/matching/matching.json|Source}}
 
   - type: layers
     id: separation-heading
-    eyebrow: Evidence architecture
-    heading: Independent layers, recorded separately
+    eyebrow: Kept apart
+    heading: Each kind of evidence is recorded separately
     intro: >-
-      Traceweave keeps exact byte digests, similarity comparison, cryptographic
-      signing, timestamps, and origin notes in separate fields so each layer can
-      be verified on its own ({{source:spec/core.md#interpretation}}):
+      Which file it is, what matches, which key signed and when, and what a person
+      concluded are kept in separate places. Each can be checked on its own,
+      and none is folded into a single verdict.
+      ({{source:spec/core.md#interpretation|Specification}})
     tableHeaders:
-      - Layer
+      - What
       - What it records
       - Status
     rows:
-      - layer: Exact artifact & commitment
-        records: >-
-          SHA-256 subject digest and private salted catalogue commitment
-          ({{fact:spec.nonceBytes}} nonce)
-        status: Specified, with test vectors
+      - layer: Which file
+        records: A digest that identifies the exact file
+        status: Specified, with tests
         statusTone: active
-      - layer: Fingerprint comparison
-        records: >-
-          Deterministic extraction, private catalogues, and seed-merge
-          comparison reports
-        status: Working (source code & text)
+      - layer: What matches
+        records: Fingerprints, private catalogues and comparison reports
+        status: Works for code and text
         statusTone: active
-      - layer: Signed & timestamped records
+      - layer: Which key signed, and when
         records: >-
-          DSSE / in-toto attestation, explicit trust policy, two-pass key-event
-          lifecycle, witness bundles, and offline RFC 3161 or Bitcoin
-          OpenTimestamps proof verification
-        status: Specified, with test vectors; in Shelf
+          A signed record of the file, with optional independent proof of
+          time, checked under a trust policy you choose
+        status: Specified; in Shelf
         statusTone: active
-      - layer: Origin & licence history
-        records: Separate review-packet record linked by `bodySha256`
-        status: Specified, with schema
+      - layer: What a person concluded
+        records: Origin and licence notes, in their own record
+        status: Specified
         statusTone: active
     actions:
-      - label: See what content types are covered
+      - label: What it covers
         href: /coverage
         variant: primary
       - label: Evidence & limits
         href: /evidence
         variant: secondary
-      - label: Technical specs on docs.traceweave.org
+      - label: Technical documentation
         href: "docs:"
         variant: secondary
 ---

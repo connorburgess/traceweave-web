@@ -1,105 +1,92 @@
 ---
 title: What it covers
 description: >-
-  The content Traceweave covers today: source code in Go, Rust,
-  TypeScript/JavaScript and Python, and plain-text writing, plus signed
-  registration records and review packets.
+  What Traceweave compares today: code in Go, Rust, TypeScript, JavaScript and
+  Python, and plain-text writing. It also defines signed records and review
+  notes.
 canonical: /coverage
 sections:
   - type: page-header
-    eyebrow: Content profiles
+    eyebrow: What it covers
     heading: What Traceweave covers
     lead: >-
-      One shared evidence format sits underneath profile-specific extractors.
-      Each content type has its own extraction rules, published test vectors
-      and documented limits.
+      Traceweave compares code and plain-text writing. Each type has its own
+      rules, published tests and documented limits.
 
   - type: coverage-matrix
     id: matrix-heading
-    heading: Content types covered today
+    heading: What you can compare today
     tableHeaders:
-      - Content type
-      - Profile
+      - Content
+      - Profile ID
       - Status
-      - Scope and limits
+      - What to know
     rows:
-      - kind: Source code — Go and Rust
+      - kind: Go and Rust code
         profiles: go-tokens, rust2024-tokens
-        status: Specified & implemented
+        status: Supported
         statusTone: active
         summary: >-
-          Exact and normalized channels, private local catalogues and
-          byte-identical comparison reports. Two independent implementations
-          (Go and Rust, with hand-written lexers) reproduce the published test
-          vectors byte for byte.
+          Finds copied code, including copies where names were changed.
         sourcePath: profiles/code.md
-      - kind: TypeScript and JavaScript
+      - kind: TypeScript and JavaScript code
         profiles: ts-tokens
-        status: Specified & implemented
+        status: Supported
         statusTone: active
         summary: >-
-          Covers TypeScript (`.ts`, `.mts`, `.cts`) and plain JavaScript (`.js`,
-          `.mjs`, `.cjs`) without JSX; `.tsx` and `.jsx` files are not covered.
-          Both implementations reproduce the published vectors.
+          Finds copied code. Files that use JSX (React-style markup) are not
+          covered.
         sourcePath: profiles/typescript.md
-      - kind: Python
+      - kind: Python code
         profiles: py-tokens
-        status: Specified & implemented
+        status: Supported
         statusTone: active
         summary: >-
-          Follows Python {{fact:py.refVersion}} lexical rules, including
-          zero-width NEWLINE, INDENT and DEDENT tokens. Both implementations
-          reproduce the published vectors.
+          Finds copied Python code, including copies where names were changed.
         sourcePath: profiles/python.md
       - kind: Plain text
         profiles: text-plain
-        status: Specified & implemented
+        status: Supported
         statusTone: active
         summary: >-
-          Three channels (exact, folded and confusable skeleton) pinned to
-          Unicode {{fact:spec.unicodeVersion}}. It does not find paraphrased or
-          translated passages or very short fragments, and its one test so far
-          of how matching survives edits to prose ended in a negative result.
+          Finds passages copied word for word, even with changed letter case or
+          look-alike characters. It does not find paraphrased or translated
+          text, or very short fragments.
         sourcePath: profiles/text.md
         anchor: 13-limits-what-the-profile-cannot-detect-or-claim
     noteHeading: Other content types
     noteBody: >-
-      Images, audio and other formats are not covered. Planned work is on the
-      [roadmap](/roadmap).
+      Other formats can't be compared, but you can register any file with
+      a signed record. Planned work is on the [roadmap](/roadmap).
 
   - type: planned-extensions
     id: records-heading
     eyebrow: Beyond comparison
-    heading: Signed registration records and review packets
+    heading: Signed records and review notes
     intro: >-
-      Two record types sit alongside comparison reports. Each is specified in
-      {{source:spec/core.md}} and its companion documents, with schemas and
-      fixtures.
+      Besides comparing files, Traceweave defines two kinds of record.
     cards:
-      - title: Signed registration records
+      - title: Signed records
         status: Specified; in Shelf
         summary: >-
-          A signed statement naming the exact bytes of your work, with optional
-          time evidence (RFC 3161 timestamp tokens or Bitcoin OpenTimestamps
-          proofs). Anyone you give it to can check it offline under their own
-          trust policy; signature, signer trust, subject match and time are
-          reported separately. Both implementations pass the published
-          registration fixtures, and
-          [Shelf](https://shelf.traceweave.org) can register a work and verify
-          a registration in your browser.
+          A signed record names the exact file you registered, with optional
+          independent proof of when. Anyone you share it with can check it
+          offline. Each check (signature, whose key, which file, when) is
+          reported on its own. Try it in
+          [Shelf](https://shelf.traceweave.org).
         sourcePath: spec/registration-record.md
-      - title: Review packets for licence and origin notes
+      - title: Origin and licence notes
         status: Specified
         summary: >-
-          A separate record keyed by the report's `bodySha256` and region key,
-          so origin notes and archived licence texts stay out of the technical
-          comparison report.
+          A separate record for notes about where material came from and
+          which licence applies. It stays apart from the comparison, so facts
+          and judgments don't mix.
         sourcePath: schemas/review-packet.schema.json
     actions:
       - label: Evidence & limits
         href: /evidence
         variant: primary
-      - label: Profile documents on docs.traceweave.org
+      - label: Technical documentation
         href: "docs:"
         variant: secondary
 ---

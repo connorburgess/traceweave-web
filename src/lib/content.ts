@@ -75,6 +75,24 @@ const PageHeaderSectionSchema = z
   })
   .strict();
 
+const TryShelfSectionSchema = z
+  .object({
+    type: z.literal("try-shelf"),
+    id: z.string().min(1),
+    heading: z.string().min(1),
+    intro: z.string().min(1),
+    items: z.array(z.string().min(1)).min(1),
+    actions: z.array(ActionSchema).min(1),
+    image: z
+      .object({
+        base: z.string().min(1),
+        alt: z.string().min(1),
+      })
+      .strict()
+      .optional(),
+  })
+  .strict();
+
 const WorkflowSectionSchema = z
   .object({
     type: z.literal("workflow"),
@@ -126,15 +144,6 @@ const AudienceSectionSchema = z
   })
   .strict();
 
-const PipelineSectionSchema = z
-  .object({
-    type: z.literal("pipeline"),
-    id: z.string().min(1),
-    heading: z.string().min(1),
-    stages: z.array(SimpleCardSchema).length(3),
-  })
-  .strict();
-
 const WorkedExampleSectionSchema = z
   .object({
     type: z.literal("worked-example"),
@@ -146,8 +155,6 @@ const WorkedExampleSectionSchema = z
     referenceMeta: z.string().min(1),
     candidateTitle: z.string().min(1),
     candidateMeta: z.string().min(1),
-    reportHeading: z.string().min(1),
-    tableHeaders: z.array(z.string().min(1)).length(6),
     calloutParagraphs: z.array(z.string().min(1)).min(1),
     companionsHeading: z.string().min(1),
     companions: z.array(SimpleCardSchema).length(2),
@@ -217,7 +224,6 @@ const PlannedExtensionsSectionSchema = z
           .object({
             title: z.string().min(1),
             status: z.string().min(1),
-            gates: z.string().min(1).optional(),
             summary: z.string().min(1),
             sourcePath: z.string().min(1),
             anchor: z.string().min(1).optional(),
@@ -278,10 +284,10 @@ const LicensingSectionSchema = z
 export const SectionSchema = z.discriminatedUnion("type", [
   HeroSectionSchema,
   PageHeaderSectionSchema,
+  TryShelfSectionSchema,
   WorkflowSectionSchema,
   EvidenceScopeSectionSchema,
   AudienceSectionSchema,
-  PipelineSectionSchema,
   WorkedExampleSectionSchema,
   LayersSectionSchema,
   CoverageMatrixSectionSchema,

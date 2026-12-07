@@ -1,12 +1,14 @@
 # Traceweave website (`traceweave.org`)
 
-Static Next.js (App Router, TypeScript) website for the [Traceweave open specification](https://github.com/connorburgess/traceweave-spec/tree/roadmap-v2).
+The source for [traceweave.org](https://traceweave.org), the website of Traceweave.
 
-Deep reference documentation lives separately at [docs.traceweave.org](https://docs.traceweave.org).
+Traceweave is an open, non-commercial specification with free verification tools for recognising your own work when it turns up somewhere else, and for producing evidence of the match that anyone can re-run and check. The website explains what Traceweave does, how its local comparison workflow works, what a comparison records and where it stops, and who it is for.
 
-## Status
+- **Specification:** [traceweave-spec](https://github.com/connorburgess/traceweave-spec/tree/roadmap-v2)
+- **Reference documentation:** [docs.traceweave.org](https://docs.traceweave.org)
+- **Roadmap and progress:** [ROADMAP.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/ROADMAP.md) in the specification repository, and the site's [Roadmap page](https://traceweave.org/roadmap)
 
-Traceweave is an experimental design draft (`0.1.0-draft.1`), not a standard and not production software. Every factual claim and figure on this site links directly to its source file in the published `roadmap-v2` branch of `traceweave-spec`.
+Traceweave is experimental. A match shows shared material; it does not establish ownership, authorship or copying. Every factual claim and figure on the site links to its source file in the published specification, and CI checks those sources and figures against it.
 
 ## Local development and checks
 
@@ -22,15 +24,15 @@ Run all verification checks:
 ```sh
 npm run lint
 npm run typecheck
-npm run check:content -- --spec-dir /path/to/traceweave-spec-public-wt
+npm run check:content -- --spec-dir /path/to/traceweave-spec
 npm run build
 ```
 
-`npm run check:content` checks every cited `traceweave-spec` path and registered numerical claim against a local checkout of the `roadmap-v2` branch (passed via `--spec-dir`, `TRACEWEAVE_SPEC_DIR`, or a sibling `../traceweave-spec-public-wt` directory), and rejects forbidden claims, home-directory paths, and stray attribution markers.
+`npm run check:content` checks every cited specification path and registered numerical claim against a local checkout of the specification's `roadmap-v2` branch (passed via `--spec-dir`, `TRACEWEAVE_SPEC_DIR`, or a sibling `../traceweave-spec-public-wt` directory), and rejects forbidden claims, home-directory paths, and stray attribution markers.
 
-## Editing with Galley
+## Editing content
 
-Page copy lives in `content/pages/*.md` and site navigation/footer copy in `content/site/*.md`, configured in `galley.config.json`. To edit content locally with [Galley](https://galley.fictiontribe.com/), run the following in this folder:
+Page copy lives in `content/pages/*.md` and site navigation and footer copy in `content/site/*.md`, configured in `galley.config.json`. To edit content locally with [Galley](https://galley.fictiontribe.com/), run the following in this folder:
 
 ```sh
 npx galley-cms
@@ -38,9 +40,11 @@ npx galley-cms
 
 Galley is not a site dependency and adds no routes or build plugins. Edits stay in your working tree until reviewed in Proof, and **Publish** opens a pull request.
 
-## Static export
+## Static export and analytics
 
-`npm run build` outputs a static site to `out/`. The root layout configures Vercel Analytics (`@vercel/analytics/next`) and Speed Insights (`@vercel/speed-insights/next`). When `process.env.NODE_ENV === "production"`, the layout also configures Google Analytics, Microsoft Clarity and the Cloudflare Web Analytics beacon. This describes source configuration, not verified runtime network, cookie or privacy behavior. Fonts are self-hosted. Open Graph and Twitter card images, `sitemap.xml`, and `robots.txt` are generated at build time.
+`npm run build` outputs a static site to `out/`. Fonts are self-hosted. Open Graph and Twitter card images, `sitemap.xml`, and `robots.txt` are generated at build time.
+
+The root layout configures Vercel Analytics (`@vercel/analytics/next`) and Speed Insights (`@vercel/speed-insights/next`). In production builds it also configures Google Analytics, Microsoft Clarity and the Cloudflare Web Analytics beacon. This describes the source configuration, not verified runtime network, cookie or privacy behaviour.
 
 ## Licences
 

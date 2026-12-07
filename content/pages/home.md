@@ -33,20 +33,14 @@ sections:
         variant: secondary
     statusLabel: "Where it stands today:"
     statusBody: >-
-      source code is working end to end across Go, Rust, TypeScript, JavaScript,
-      and Python, alongside plain text (draft profiles implemented in both Rust
-      and Go, with Stage-1 prose evaluation TXT.4 recorded as negative-result).
-      Offline-first registration records — including local timestamp-token and
-      Bitcoin OpenTimestamps proof verification, key-event lifecycle rules, and
-      witness bundles — are implemented in both Rust and Go (all 6 of 6 M4 gates
-      met). Images have been measured in two studies; held-out real-world code
-      corpus evaluation is now underway with no published results yet; audio and
-      hosted timestamping remain planned. It is experimental and not yet
-      evaluated on real-world data.
+      Traceweave compares source code in Go, Rust, TypeScript, JavaScript and
+      Python, and plain text. Two independent implementations, in Go and Rust,
+      reproduce the published test vectors byte for byte. It can also create and check
+      signed registration records offline. Images and audio are still research.
+      It is experimental and not yet evaluated on real-world data.
     statusSources: >-
       Sources: {{source:README.md}} ·
-      {{source:ROADMAP.md#pilot-languages|ROADMAP.md#pilot-languages}} ·
-      {{source:ROADMAP.md#later-profiles-and-sequence|ROADMAP.md#later-profiles-and-sequence}}
+      {{source:ROADMAP.md|ROADMAP.md}} · [Roadmap](/roadmap)
 
 
   - type: workflow
@@ -54,12 +48,9 @@ sections:
     eyebrow: How it works
     heading: Three steps in the default local workflow
     intro: >-
-      Each medium profile extracts fingerprints locally into a private catalogue
-      that holds no raw content, then compares catalogues to emit a report
-      anyone with the same inputs can reproduce. Source code — with Go and Rust
-      as the first two case studies, validated across two independent
-      implementations to show the specification can be built independently —
-      exercises this pipeline end to end today.
+      A profile for each medium extracts fingerprints on your machine into a
+      private catalogue that holds no raw content. Comparing catalogues
+      produces a report that anyone with the same inputs can reproduce.
     linkText: Walk through a real published example
     linkHref: /how-it-works
   - type: evidence-scope
@@ -102,10 +93,9 @@ sections:
             art and light rewriting defeats it; no match means insufficient
             matching evidence rather than absence of reuse.
           - >-
-            **Embedded marks:** tested marks in source code and prose did not
-            survive normalization, and public image watermark encoders let
-            anyone copy a mark onto another image without the key — making a
-            mark a finding aid rather than evidence of origin.
+            **Embedded marks:** marks hidden in content can be stripped or
+            copied onto other work, so at most they help you find a copy; they
+            are not evidence of origin.
     provenance:
       heading: Built for provenance
       lead: >-
@@ -114,16 +104,16 @@ sections:
         records facts. It leaves the judgments to people.
       items:
         - >-
-          **Working today, in draft:** fingerprint Go, Rust, TypeScript,
-          JavaScript, Python, and plain text on your own machine, keep a private
+          **Compare on your own machine:** fingerprint your work, keep a private
           catalogue that holds no source text, and produce comparison reports
           anyone can re-run.
         - >-
-          **Also implemented, in draft:** offline-first signed registration in
-          Rust and Go (covering timestamp-token and Bitcoin OpenTimestamps proof
-          verification, witness bundles, and key-event lifecycle rules), plus
-          review-packet spec and CLI support. Obtaining external timestamps
-          remains separately gated.
+          **Sign a record of your work:** create a signed registration record
+          offline and verify it later, including any timestamp proofs attached
+          to it, without publishing an identity.
+        - >-
+          **Keep origin notes separate:** a review record links origin and
+          licence notes to a report, so facts stay apart from human judgment.
         - >-
           **What you do with it is up to you.** Traceweave produces checkable
           facts about your work. It does not lock content, and it does not make
@@ -163,37 +153,4 @@ sections:
           Measure how code, writing, and image profiles behave across
           transformations and control sets, with explicit denominators and
           abstentions.
-
-  - type: progress
-    id: status-heading
-    eyebrow: Progress
-    heading: Tracked by committed, verifiable gates
-    intro: >-
-      Each milestone splits into verifiable gates that close only when someone
-      else can re-run or recount the committed evidence from a clean clone.
-      Counts below come directly from {{source:ROADMAP.md#progress-count}}.
-    stats:
-      - value: "{{fact:roadmap.core.met}} / {{fact:roadmap.core.total}}"
-        label: >-
-          Core milestone gates met ({{fact:roadmap.core.open}} open,
-          {{fact:roadmap.core.negativeResult}} negative-result)
-      - value: "{{fact:roadmap.later.met}} / {{fact:roadmap.later.total}}"
-        label: >-
-          Later-profile and release gates met ({{fact:roadmap.later.open}} open,
-          {{fact:roadmap.later.negativeResult}} negative-result)
-      - value: "0 / 1"
-        label: Held-out real-world corpus evaluation run (underway; no published results yet)
-    actions:
-      - label: View roadmap and gates
-        href: /roadmap
-        variant: primary
-      - label: Content coverage
-        href: /coverage
-        variant: secondary
-      - label: Full documentation
-        href: "docs:"
-        variant: secondary
-      - label: Read ROADMAP.md
-        href: spec:ROADMAP.md
-        variant: secondary
 ---

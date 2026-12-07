@@ -14,20 +14,10 @@ sections:
       extractors. In the default local comparison workflow, content stays on
       your machine; anyone with the same catalogues and configuration can
       reproduce the canonical report body. [Shelf](https://shelf.traceweave.org)
-      now publishes Fingerprint, Catalogue comparison and Replay report tabs,
-      with [bounded fixed-fixture acceptance](spec:research/reviews/web3-bounded-gate-closure-99a1a8b.md).
-      Replay recomputes comparison bodies; checking spans against original
-      content still requires those original bytes. Registration verification
-      is separate. Its testing page has [bounded WEB.4 acceptance](spec:research/reviews/web4-bounded-gate-closure-c0c34cc.md);
-      synthetic browser checks do not establish physical-device, privacy,
-      accessibility or performance acceptance. [WEB.5 source mapping](spec:research/reviews/web5-retention-a2a7c9f-review.md)
-      is accepted for the browser-tool page at published Shelf 4e092c8,
-      not whole-domain sentence or runtime certification. Its local-registration
-      wording qualifies selected-file processing and separate downloads/backups.
-      WEB.6 remains planned at the cited spec pin; M3 held-out evaluation is now
-      underway (starting from the {{fact:m3.repos}}-repository licensed corpus
-      and disjoint splits, with pilot and held-out runs in progress and no
-      published recall or false-alarm results yet).
+      offers the same steps in a browser: fingerprint files, compare
+      catalogues and replay a report to check that it reproduces. Replaying a
+      report recomputes the comparison; checking matched spans against the
+      original content still requires those original bytes.
 
   - type: pipeline
     id: pipeline-heading
@@ -165,22 +155,22 @@ sections:
         records: >-
           Deterministic extraction, private catalogues, and seed-merge
           comparison reports
-        status: Working (Go & Rust case studies)
+        status: Working (source code & text)
         statusTone: active
       - layer: Signed & timestamped records
         records: >-
           DSSE / in-toto attestation, explicit trust policy, two-pass key-event
           lifecycle, witness bundles, and offline RFC 3161 or Bitcoin
           OpenTimestamps proof verification
-        status: Working draft (all 6 of 6 M4 gates met)
+        status: Working draft
         statusTone: active
       - layer: Origin & licence history
         records: Separate review-packet record linked by `bodySha256`
-        status: Working draft (M2.7 spec & CLI met)
+        status: Working draft
         statusTone: active
       - layer: Agent interoperability
         records: Optional CLI-wrapping skill with transcript canary checks
-        status: Working draft (SK.1–SK.2 met; A2A planned)
+        status: Working draft
         statusTone: active
     actions:
       - label: See what content types are covered

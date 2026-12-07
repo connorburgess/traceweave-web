@@ -292,23 +292,15 @@ pre code {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: right center;
+  object-position: center;
 }
 
-.theme-img-light {
+.try-shelf-media img {
   display: block;
-}
-
-.theme-img-dark {
-  display: none;
-}
-
-[data-theme="dark"] .theme-img-light {
-  display: none;
-}
-
-[data-theme="dark"] .theme-img-dark {
-  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--tw-border);
+  border-radius: var(--tw-radius-md);
 }
 
 @media (max-width: 860px) {

@@ -175,16 +175,10 @@ export interface SpecimenAsset {
   alt: string;
 }
 
-export const HOME_HERO_SPECIMEN = {
-  light: {
-    base: "hero-light",
-    alt: "Macro archival specimen of pale stone-grey woven linen on unbleached off-white cotton rag board with debossed corner crop marks and a single horizontal deep-green thread.",
-  },
-  dark: {
-    base: "hero-dark",
-    alt: "Macro archival specimen of dark charcoal woven linen on matte black board with blind-debossed corner registration marks and a single horizontal mint-green thread.",
-  },
-} as const;
+export const HOME_HERO_SPECIMEN: SpecimenAsset = {
+  base: "hero-reuse",
+  alt: "Two blank cotton-paper sheets side by side on an off-white board. Three dark-green threads run from lines on the left sheet, cross in the middle, and end on matching lines on the right sheet, while plain grey threads link the rest.",
+};
 
 export const PROVENANCE_SPECIMEN: SpecimenAsset = {
   base: "provenance",

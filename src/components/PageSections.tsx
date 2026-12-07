@@ -53,17 +53,10 @@ export function PageSections({ sections }: { sections: readonly PageSection[] })
 
                     <div className="hero-media">
                       <SpecimenPicture
-                        base={HOME_HERO_SPECIMEN.light.base}
-                        alt={HOME_HERO_SPECIMEN.light.alt}
+                        base={HOME_HERO_SPECIMEN.base}
+                        alt={HOME_HERO_SPECIMEN.alt}
                         sizes="(max-width: 860px) calc(100vw - 2rem), 380px"
                         priority
-                        className="theme-img-light"
-                      />
-                      <SpecimenPicture
-                        base={HOME_HERO_SPECIMEN.dark.base}
-                        alt={HOME_HERO_SPECIMEN.dark.alt}
-                        sizes="(max-width: 860px) calc(100vw - 2rem), 380px"
-                        className="theme-img-dark"
                       />
                     </div>
                   </div>
@@ -150,7 +143,8 @@ export function PageSections({ sections }: { sections: readonly PageSection[] })
                       <SpecimenPicture
                         base={section.image.base}
                         alt={section.image.alt}
-                        sizes="(max-width: 860px) 100vw, 50vw"
+                        sizes="(max-width: 860px) calc(100vw - 2rem), 50vw"
+                        className="try-shelf-media"
                       />
                     ) : null}
                   </div>

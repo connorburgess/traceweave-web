@@ -57,6 +57,12 @@ sections:
       - label: Open Shelf
         href: https://shelf.traceweave.org
         variant: primary
+    image:
+      base: shelf-records
+      alt: >-
+        A box of blank index cards with green tabs beside two cream pages laid
+        side by side. A single green thread runs across both pages under a
+        hand magnifier.
 
   - type: workflow
     id: workflow-heading

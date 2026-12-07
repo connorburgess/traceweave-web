@@ -14,10 +14,11 @@ sections:
         it turns up somewhere else, and for producing evidence of the match that
         anyone can re-run and check.
       - >-
-        Today it works on source code and plain-text writing; images and audio
-        are research. One shared evidence format sits underneath, with a profile
-        for each medium. The default local comparison workflow keeps content on
-        your machine and compares fingerprints locally.
+        Today it works on source code and plain-text writing. One shared
+        evidence format sits underneath, with a profile for each content type.
+        Fingerprinting and comparison run on your own machine, and
+        [Shelf](https://shelf.traceweave.org) lets you register, verify,
+        fingerprint and compare in your browser.
     actions:
       - label: How it works
         href: /how-it-works
@@ -28,20 +29,20 @@ sections:
       - label: Specification repository
         href: "spec-repo:"
         variant: secondary
-      - label: Roadmap
-        href: /roadmap
+      - label: Open Shelf
+        href: https://shelf.traceweave.org
         variant: secondary
     statusLabel: "Where it stands today:"
     statusBody: >-
       Traceweave compares source code in Go, Rust, TypeScript, JavaScript and
-      Python, and plain-text writing. Two independent implementations, in Go and Rust,
-      reproduce the published test vectors byte for byte. It can also create
-      and check signed registration records offline. Images and audio are
-      research.
+      Python, and plain-text writing. Two independent implementations, in Go
+      and Rust, reproduce the published test vectors byte for byte; they are
+      not yet public. It can also create and check signed registration records
+      offline.
       It is experimental and not yet evaluated on real-world data.
     statusSources: >-
-      Sources: {{source:README.md}} ·
-      {{source:ROADMAP.md|ROADMAP.md}} · [Roadmap](/roadmap)
+      Source: {{source:README.md}} · Planned work is on the
+      [roadmap](/roadmap).
 
 
   - type: workflow
@@ -49,7 +50,7 @@ sections:
     eyebrow: How it works
     heading: Three steps in the default local workflow
     intro: >-
-      A profile for each medium extracts fingerprints on your machine into a
+      A profile for each content type extracts fingerprints on your machine into a
       private catalogue that holds no raw content. Comparing catalogues
       produces a report that anyone with the same inputs can reproduce.
     linkText: Walk through a real published example
@@ -93,10 +94,6 @@ sections:
             **Rewriting and edits:** token matching builds on established prior
             art and light rewriting defeats it; no match means insufficient
             matching evidence rather than absence of reuse.
-          - >-
-            **Embedded marks:** marks hidden in content can be stripped or
-            copied onto other work, so at most they help you find a copy; they
-            are not evidence of origin.
     provenance:
       heading: Built for provenance
       lead: >-
@@ -120,7 +117,7 @@ sections:
           facts about your work. It does not lock content, and it does not make
           the call on ownership or permission.
       footer: >-
-        [See what the research measured](/evidence) · {{source:spec/core.md}} ·
+        [See what has been measured](/evidence) · {{source:spec/core.md}} ·
         {{source:spec/threat-model.md}}
 
   - type: audience
@@ -128,8 +125,8 @@ sections:
     eyebrow: Use cases
     heading: Who Traceweave is built for
     intro: >-
-      The specification is organised around five provenance workflows documented
-      in {{source:docs/use-cases.md}}.
+      The specification's use cases are documented in
+      {{source:docs/use-cases.md}}.
     cards:
       - role: Software maintainers
         summary: >-
@@ -151,7 +148,7 @@ sections:
           also requires those original bytes.
       - role: Researchers & implementers
         summary: >-
-          Measure how code, writing, and image profiles behave across
-          transformations and control sets, with explicit denominators and
-          abstentions.
+          Check an implementation against the published schemas and test
+          vectors, each with an independent checker, and build your own from
+          the open specification.
 ---

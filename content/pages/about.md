@@ -17,7 +17,9 @@ sections:
       It is an open, non-commercial, independent effort — not a company,
       standards body, certification program, or legal entity. Independent
       reference implementations in Rust and Go exist as evidence that the
-      specification can be implemented independently, not as a closed product.
+      specification can be implemented independently, not as a closed product;
+      they are not yet public. [Shelf](https://shelf.traceweave.org) is a
+      browser tool built on the specification.
     maintainedByLabel: Maintained by
     maintainedByName: SEATBELT LABS
     maintainedByHref: https://seatbeltlabs.com
@@ -31,9 +33,9 @@ sections:
             **One reviewable change per decision:** format changes move schemas,
             examples, negative fixtures, and version identifiers together.
           - >-
-            **Committed evidence before progress:** roadmap gates close only
-            when someone who did not do the work can re-run the check or recount
-            the evidence from a clean clone.
+            **Committed evidence before progress:** work counts as done only
+            when someone who did not do it can re-run the check or recount the
+            evidence from a clean clone.
           - >-
             **Non-author reviews:** contracts, protocols, and implementation
             merges receive independent review passes whose findings are recorded

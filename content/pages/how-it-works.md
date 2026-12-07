@@ -15,7 +15,8 @@ sections:
       your machine; anyone with the same catalogues and configuration can
       reproduce the canonical report body. [Shelf](https://shelf.traceweave.org)
       offers the same steps in a browser: fingerprint files, compare
-      catalogues and replay a report to check that it reproduces. Replaying a
+      catalogues and replay a report to check that it reproduces. It can also
+      register a work and verify a registration, offline. Replaying a
       report recomputes the comparison; checking matched spans against the
       original content still requires those original bytes.
 
@@ -149,7 +150,7 @@ sections:
         records: >-
           SHA-256 subject digest and private salted catalogue commitment
           ({{fact:spec.nonceBytes}} nonce)
-        status: Draft format & vectors
+        status: Specified, with test vectors
         statusTone: active
       - layer: Fingerprint comparison
         records: >-
@@ -162,15 +163,11 @@ sections:
           DSSE / in-toto attestation, explicit trust policy, two-pass key-event
           lifecycle, witness bundles, and offline RFC 3161 or Bitcoin
           OpenTimestamps proof verification
-        status: Working draft
+        status: Specified, with test vectors; in Shelf
         statusTone: active
       - layer: Origin & licence history
         records: Separate review-packet record linked by `bodySha256`
-        status: Working draft
-        statusTone: active
-      - layer: Agent interoperability
-        records: Optional CLI-wrapping skill with transcript canary checks
-        status: Working draft
+        status: Specified, with schema
         statusTone: active
     actions:
       - label: See what content types are covered

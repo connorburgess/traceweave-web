@@ -229,7 +229,7 @@ const PlannedExtensionsSectionSchema = z
           .object({
             title: z.string().min(1),
             status: z.string().min(1),
-            gates: z.string().min(1),
+            gates: z.string().min(1).optional(),
             summary: z.string().min(1),
             sourcePath: z.string().min(1),
             anchor: z.string().min(1).optional(),

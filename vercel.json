@@ -22,6 +22,11 @@
       ],
       "destination": "https://traceweave.org/:path+",
       "permanent": true
+    },
+    {
+      "source": "/agents",
+      "destination": "/",
+      "permanent": false
     }
   ]
 }

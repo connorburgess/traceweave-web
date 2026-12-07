@@ -552,7 +552,7 @@ export function PageSections({ sections }: { sections: readonly PageSection[] })
                         <div className="card-title-row">
                           <h3 style={{ marginBottom: 0 }}>{cap.title}</h3>
                           <span className="badge mono">
-                            {cap.status} · {cap.gates}
+                            {cap.gates ? `${cap.status} · ${cap.gates}` : cap.status}
                           </span>
                         </div>
                         <p style={{ marginBottom: "0.65rem" }}>

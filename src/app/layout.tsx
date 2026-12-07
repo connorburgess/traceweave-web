@@ -95,7 +95,7 @@ const STRUCTURED_DATA = {
       codeRepository: SPEC_REPO_URL,
       url: SITE_URL,
       description:
-        "Traceweave is an open specification for recognising your own work when it turns up somewhere else, and for producing evidence of the match that anyone can re-run and check. Designed to cover source code, writing, images and audio on one shared evidence format, with Go and Rust as the first two case studies.",
+        "Traceweave is an open specification for recognising your own work when it turns up somewhere else, and for producing evidence of the match that anyone can re-run and check. It covers source code in Go, Rust, TypeScript, JavaScript and Python, and plain-text writing, on one shared evidence format.",
       programmingLanguage: ["Rust", "Go"],
       license: [
         "https://creativecommons.org/licenses/by/4.0/",

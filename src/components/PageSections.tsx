@@ -5,10 +5,8 @@ import { SpecimenPicture } from "@/components/SpecimenPicture";
 import { WorkflowDiagram } from "@/components/WorkflowDiagram";
 import {
   HOME_HERO_SPECIMEN,
-  IMAGE_FP_ROWS,
   MEDIUM_PLATES,
   PROVENANCE_SPECIMEN,
-  ROADMAP_COUNTS,
   WORKED_EXAMPLE,
 } from "@/data/facts";
 import type { PageSection } from "@/lib/content";
@@ -55,17 +53,10 @@ export function PageSections({ sections }: { sections: readonly PageSection[] })
 
                     <div className="hero-media">
                       <SpecimenPicture
-                        base={HOME_HERO_SPECIMEN.light.base}
-                        alt={HOME_HERO_SPECIMEN.light.alt}
+                        base={HOME_HERO_SPECIMEN.base}
+                        alt={HOME_HERO_SPECIMEN.alt}
                         sizes="(max-width: 860px) calc(100vw - 2rem), 380px"
                         priority
-                        className="theme-img-light"
-                      />
-                      <SpecimenPicture
-                        base={HOME_HERO_SPECIMEN.dark.base}
-                        alt={HOME_HERO_SPECIMEN.dark.alt}
-                        sizes="(max-width: 860px) calc(100vw - 2rem), 380px"
-                        className="theme-img-dark"
                       />
                     </div>
                   </div>
@@ -121,6 +112,40 @@ export function PageSections({ sections }: { sections: readonly PageSection[] })
                           {section.maintainedByName}
                         </a>
                       </p>
+                    ) : null}
+                  </div>
+                </div>
+              </section>
+            );
+
+          case "try-shelf":
+            return (
+              <section key={key} className="section" aria-labelledby={section.id}>
+                <div className="container">
+                  <div className={section.image ? "grid-2" : undefined}>
+                    <div>
+                      <h2 id={section.id}>
+                        <RichText text={section.heading} />
+                      </h2>
+                      <p className="prose">
+                        <RichText text={section.intro} />
+                      </p>
+                      <ul className="clean-list">
+                        {section.items.map((item, iIdx) => (
+                          <li key={iIdx}>
+                            <RichText text={item} />
+                          </li>
+                        ))}
+                      </ul>
+                      <ActionLinks actions={section.actions} />
+                    </div>
+                    {section.image ? (
+                      <SpecimenPicture
+                        base={section.image.base}
+                        alt={section.image.alt}
+                        sizes="(max-width: 860px) calc(100vw - 2rem), 50vw"
+                        className="try-shelf-media"
+                      />
                     ) : null}
                   </div>
                 </div>
@@ -241,69 +266,6 @@ export function PageSections({ sections }: { sections: readonly PageSection[] })
               </section>
             );
 
-          case "progress":
-            return (
-              <section key={key} className="section" aria-labelledby={section.id}>
-                <div className="container">
-                  <div className="eyebrow">{section.eyebrow}</div>
-                  <h2 id={section.id}>
-                    <RichText text={section.heading} />
-                  </h2>
-                  <p className="prose">
-                    <RichText text={section.intro} />
-                  </p>
-
-                  <div className="stat-grid">
-                    {section.stats.map((stat, sIdx) => (
-                      <div key={sIdx} className="stat-card">
-                        <div className="stat-value">
-                          <RichText text={stat.value} />
-                        </div>
-                        <div className="stat-label">
-                          <RichText text={stat.label} />
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-
-                  <ActionLinks actions={section.actions} />
-                </div>
-              </section>
-            );
-
-          case "pipeline":
-            return (
-              <section key={key} className="section-tight" aria-labelledby={section.id}>
-                <div className="container">
-                  <h2 id={section.id}>
-                    <RichText text={section.heading} />
-                  </h2>
-                  <WorkflowDiagram />
-
-                  <div className="grid-3" style={{ marginTop: "1.25rem" }}>
-                    {section.stages.map((stage) => (
-                      <div key={stage.title} className="card">
-                        {stage.eyebrow ? <div className="eyebrow">{stage.eyebrow}</div> : null}
-                        <h3>{stage.title}</h3>
-                        {stage.paragraphs?.map((para, pIdx) => (
-                          <p
-                            key={pIdx}
-                            style={
-                              pIdx === (stage.paragraphs?.length ?? 0) - 1
-                                ? { marginBottom: 0 }
-                                : undefined
-                            }
-                          >
-                            <RichText text={para} />
-                          </p>
-                        ))}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </section>
-            );
-
           case "worked-example":
             return (
               <section key={key} className="section" aria-labelledby={section.id}>
@@ -340,39 +302,6 @@ export function PageSections({ sections }: { sections: readonly PageSection[] })
                         <code>{WORKED_EXAMPLE.candidate.code}</code>
                       </pre>
                     </div>
-                  </div>
-
-                  <h3 style={{ marginTop: "1rem" }}>{section.reportHeading}</h3>
-                  <div className="table-wrap">
-                    <table>
-                      <thead>
-                        <tr>
-                          {section.tableHeaders.map((hdr) => (
-                            <th key={hdr} scope="col">
-                              {hdr}
-                            </th>
-                          ))}
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <tr>
-                          <td className="mono">exact</td>
-                          <td className="mono">{WORKED_EXAMPLE.exact.outcome}</td>
-                          <td className="num">{WORKED_EXAMPLE.exact.referenceInCandidate}</td>
-                          <td className="num">{WORKED_EXAMPLE.exact.jaccard}</td>
-                          <td className="mono">{WORKED_EXAMPLE.exact.referenceSpan}</td>
-                          <td className="mono">{WORKED_EXAMPLE.exact.candidateSpan}</td>
-                        </tr>
-                        <tr>
-                          <td className="mono">normalized</td>
-                          <td className="mono">{WORKED_EXAMPLE.normalized.outcome}</td>
-                          <td className="num">{WORKED_EXAMPLE.normalized.referenceInCandidate}</td>
-                          <td className="num">{WORKED_EXAMPLE.normalized.jaccard}</td>
-                          <td className="mono">{WORKED_EXAMPLE.normalized.referenceSpan}</td>
-                          <td className="mono">{WORKED_EXAMPLE.normalized.candidateSpan}</td>
-                        </tr>
-                      </tbody>
-                    </table>
                   </div>
 
                   <div className="card-muted">
@@ -552,7 +481,7 @@ export function PageSections({ sections }: { sections: readonly PageSection[] })
                         <div className="card-title-row">
                           <h3 style={{ marginBottom: 0 }}>{cap.title}</h3>
                           <span className="badge mono">
-                            {cap.status} · {cap.gates}
+                            {cap.status}
                           </span>
                         </div>
                         <p style={{ marginBottom: "0.65rem" }}>
@@ -622,238 +551,6 @@ export function PageSections({ sections }: { sections: readonly PageSection[] })
                     </p>
                   ))}
                   {section.actions ? <ActionLinks actions={section.actions} /> : null}
-                </div>
-              </section>
-            );
-
-          case "card-pair":
-            return (
-              <section key={key} className="section" aria-labelledby={section.id}>
-                <div className="container">
-                  <div className="eyebrow">{section.eyebrow}</div>
-                  <h2 id={section.id}>
-                    <RichText text={section.heading} />
-                  </h2>
-
-                  <div className="grid-2" style={{ marginTop: "1rem" }}>
-                    {section.cards.map((card) => (
-                      <div key={card.title} className="card">
-                        <h3>{card.title}</h3>
-                        {card.paragraphs?.map((para, pIdx) => (
-                          <p key={pIdx}>
-                            <RichText text={para} />
-                          </p>
-                        ))}
-                        {card.footer ? (
-                          <p style={{ marginBottom: 0 }}>
-                            <RichText text={card.footer} />
-                          </p>
-                        ) : null}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </section>
-            );
-
-          case "image-fp-table":
-            return (
-              <section key={key} className="section" aria-labelledby={section.id}>
-                <div className="container">
-                  <div className="eyebrow">{section.eyebrow}</div>
-                  <h2 id={section.id}>
-                    <RichText text={section.heading} />
-                  </h2>
-                  <p className="prose">
-                    <RichText text={section.intro} />
-                  </p>
-
-                  <div className="table-wrap">
-                    <table>
-                      <thead>
-                        <tr>
-                          {section.tableHeaders.map((hdr) => (
-                            <th key={hdr} scope="col">
-                              {hdr}
-                            </th>
-                          ))}
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {IMAGE_FP_ROWS.map((row) => (
-                          <tr key={row.edit}>
-                            <td>{row.edit}</td>
-                            <td className="num">{row.pdq}</td>
-                            <td className="num">{row.iscc}</td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-
-                  <p className="prose">
-                    <RichText text={section.outro} />
-                  </p>
-                </div>
-              </section>
-            );
-
-          case "gate-rules":
-            return (
-              <section key={key} className="section-tight" aria-labelledby={section.id}>
-                <div className="container">
-                  <h2 id={section.id}>{section.heading}</h2>
-                  <div className="grid-3">
-                    {section.cards.map((card) => (
-                      <div key={card.title} className="card">
-                        <h3>{card.title}</h3>
-                        <p style={{ marginBottom: 0 }}>
-                          <RichText text={card.body} />
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-
-                  <h2 style={{ marginTop: "2.25rem" }}>{section.countsHeading}</h2>
-                  <p className="prose">
-                    <RichText text={section.countsIntro} />
-                  </p>
-                  <div className="table-wrap">
-                    <table>
-                      <thead>
-                        <tr>
-                          <th scope="col">{section.countsHeaders[0]}</th>
-                          <th scope="col" className="num">
-                            {section.countsHeaders[1]}
-                          </th>
-                          <th scope="col" className="num">
-                            {section.countsHeaders[2]}
-                          </th>
-                          <th scope="col" className="num">
-                            {section.countsHeaders[3]}
-                          </th>
-                          <th scope="col" className="num">
-                            {section.countsHeaders[4]}
-                          </th>
-                          <th scope="col">{section.countsHeaders[5]}</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <tr>
-                          <td>
-                            <strong>{ROADMAP_COUNTS.core.label}</strong>
-                          </td>
-                          <td className="num">{ROADMAP_COUNTS.core.total}</td>
-                          <td className="num">{ROADMAP_COUNTS.core.met}</td>
-                          <td className="num">{ROADMAP_COUNTS.core.negativeResult}</td>
-                          <td className="num">{ROADMAP_COUNTS.core.open}</td>
-                          <td className="mono" style={{ fontSize: "0.82rem" }}>
-                            {ROADMAP_COUNTS.core.metIds.join(", ")}
-                          </td>
-                        </tr>
-                        <tr>
-                          <td>
-                            <strong>{ROADMAP_COUNTS.later.label}</strong>
-                          </td>
-                          <td className="num">{ROADMAP_COUNTS.later.total}</td>
-                          <td className="num">{ROADMAP_COUNTS.later.met}</td>
-                          <td className="num">{ROADMAP_COUNTS.later.negativeResult}</td>
-                          <td className="num">{ROADMAP_COUNTS.later.open}</td>
-                          <td className="mono" style={{ fontSize: "0.82rem" }}>
-                            {ROADMAP_COUNTS.later.metIds.join(", ")}
-                          </td>
-                        </tr>
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-              </section>
-            );
-
-          case "milestones-table":
-            return (
-              <section key={key} className="section" aria-labelledby={section.id}>
-                <div className="container">
-                  <div className="eyebrow">{section.eyebrow}</div>
-                  <h2 id={section.id}>{section.heading}</h2>
-                  <p className="prose">
-                    <RichText text={section.intro} />
-                  </p>
-
-                  <div className="table-wrap">
-                    <table>
-                      <thead>
-                        <tr>
-                          {section.tableHeaders.map((hdr) => (
-                            <th key={hdr} scope="col">
-                              {hdr}
-                            </th>
-                          ))}
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {section.rows.map((m) => (
-                          <tr key={m.id}>
-                            <td>
-                              <strong>
-                                {m.id} — {m.name}
-                              </strong>
-                            </td>
-                            <td className="mono">{m.gates}</td>
-                            <td>
-                              <RichText text={m.status} />
-                            </td>
-                            <td>
-                              <RichText text={m.summary} />
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-              </section>
-            );
-
-          case "tracks-table":
-            return (
-              <section key={key} className="section" aria-labelledby={section.id}>
-                <div className="container">
-                  <div className="eyebrow">{section.eyebrow}</div>
-                  <h2 id={section.id}>{section.heading}</h2>
-                  <div className="table-wrap">
-                    <table>
-                      <thead>
-                        <tr>
-                          {section.tableHeaders.map((hdr) => (
-                            <th key={hdr} scope="col">
-                              {hdr}
-                            </th>
-                          ))}
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {section.rows.map((row) => (
-                          <tr key={row.track}>
-                            <td className="mono">
-                              <strong>{row.track}</strong>
-                            </td>
-                            <td>{row.scope}</td>
-                            <td>
-                              <RichText text={row.state} />
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-
-                  <ActionLinks actions={section.actions} />
-                  <p style={{ marginTop: "1rem", marginBottom: 0 }}>
-                    <Button variant="link" size="compact" href={section.footerLinkHref}>
-                      {section.footerLinkText}
-                    </Button>
-                  </p>
                 </div>
               </section>
             );

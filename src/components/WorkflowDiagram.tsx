@@ -9,13 +9,13 @@ export function WorkflowDiagram() {
         xmlns="http://www.w3.org/2000/svg"
       >
         <title id="workflow-svg-title">
-          Three-step Traceweave workflow: Fingerprint, Private catalogue, Checkable report
+          Three-step Traceweave workflow: Fingerprint, Private catalogue, Report anyone can re-check
         </title>
         <desc id="workflow-svg-desc">
-          Step 1 extracts deterministic fingerprints and original content spans from local files.
-          Step 2 stores those fingerprints in a private local catalogue that holds no raw content.
-          Step 3 compares two catalogues under a pinned configuration to emit a byte-identical,
-          checkable comparison report.
+          Step 1 makes fingerprints of your files on your own machine and notes where each part is.
+          Step 2 keeps those fingerprints in a private catalogue that holds none of your content.
+          Step 3 compares two catalogues and produces a report showing where they match, which
+          anyone with the same inputs can re-run to get the same result.
         </desc>
 
         {/* Step 1 */}
@@ -39,7 +39,7 @@ export function WorkflowDiagram() {
             fontWeight="600"
             letterSpacing="0.06em"
           >
-            STEP 01 · EXTRACT
+            STEP 01 · FINGERPRINT
           </text>
           <text
             x="30"
@@ -63,7 +63,7 @@ export function WorkflowDiagram() {
             fontFamily="var(--tw-font-text)"
             fontSize="13.5"
           >
-            Turns local files into
+            Makes fingerprints of
           </text>
           <text
             x="30"
@@ -72,7 +72,7 @@ export function WorkflowDiagram() {
             fontFamily="var(--tw-font-text)"
             fontSize="13.5"
           >
-            deterministic fingerprints
+            your files on your machine
           </text>
           <text
             x="30"
@@ -81,7 +81,7 @@ export function WorkflowDiagram() {
             fontFamily="var(--tw-font-text)"
             fontSize="13.5"
           >
-            and exact content spans.
+            and notes where each sits.
           </text>
         </g>
 
@@ -112,7 +112,7 @@ export function WorkflowDiagram() {
             fontWeight="600"
             letterSpacing="0.06em"
           >
-            STEP 02 · STORE LOCALLY
+            STEP 02 · KEEP PRIVATE
           </text>
           <text
             x="332"
@@ -159,7 +159,7 @@ export function WorkflowDiagram() {
             fontFamily="var(--tw-font-text)"
             fontSize="13.5"
           >
-            Kept offline outside git trees.
+            Stays on your own machine.
           </text>
           <text
             x="332"
@@ -168,7 +168,7 @@ export function WorkflowDiagram() {
             fontFamily="var(--tw-font-text)"
             fontSize="13.5"
           >
-            Holds digests and fingerprints,
+            Holds fingerprints only,
           </text>
           <text
             x="332"
@@ -177,7 +177,7 @@ export function WorkflowDiagram() {
             fontFamily="var(--tw-font-text)"
             fontSize="13.5"
           >
-            never your raw content.
+            never your actual text.
           </text>
         </g>
 
@@ -237,7 +237,7 @@ export function WorkflowDiagram() {
             fontFamily="var(--tw-font-mono)"
             fontSize="10"
           >
-            containment: 14/14 · jaccard: 14/39
+            found: 14/14 · overall: 14/39
           </text>
           <text
             x="644"
@@ -246,7 +246,7 @@ export function WorkflowDiagram() {
             fontFamily="var(--tw-font-mono)"
             fontSize="10"
           >
-            bodySha256: 081d8600…
+            report digest: 081d8600…
           </text>
           <text
             x="634"
@@ -255,7 +255,7 @@ export function WorkflowDiagram() {
             fontFamily="var(--tw-font-text)"
             fontSize="13.5"
           >
-            Emits matched byte ranges,
+            Shows where the files match.
           </text>
           <text
             x="634"
@@ -264,7 +264,7 @@ export function WorkflowDiagram() {
             fontFamily="var(--tw-font-text)"
             fontSize="13.5"
           >
-            config digests, and exact counts
+            Anyone with the same inputs
           </text>
           <text
             x="634"
@@ -273,13 +273,13 @@ export function WorkflowDiagram() {
             fontFamily="var(--tw-font-text)"
             fontSize="13.5"
           >
-            that another party can re-run.
+            gets the same result.
           </text>
         </g>
       </svg>
       <figcaption className="diagram-caption">
-        Comparison reads only catalogues and pinned configuration bytes — never source text — so a
-        recipient with the same inputs reproduces the exact canonical report bytes.
+        The comparison reads only fingerprints, never your text, so anyone with the same inputs gets
+        exactly the same report.
       </figcaption>
     </figure>
   );

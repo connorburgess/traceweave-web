@@ -1,10 +1,9 @@
 ---
 brandName: Traceweave
-statusLine: "**Experimental draft ({{fact:draftVersion}}).** Not a standard and not yet evaluated on real-world data."
+statusLine: "**Experimental ({{fact:draftVersion}}).** Not a standard and not yet evaluated on real-world data."
 summary: >-
-  Traceweave is an open specification for recognising your own work when it
-  turns up somewhere else, and for producing evidence of the match that anyone
-  can re-run and check.
+  Traceweave is an open specification for checking whether your work was
+  reused, with evidence anyone can re-run and check.
 pagesHeading: Pages
 pageLinks:
   - href: /
@@ -15,8 +14,6 @@ pageLinks:
     label: What it covers
   - href: /evidence
     label: Evidence & limits
-  - href: /agents
-    label: For agents
   - href: /roadmap
     label: Roadmap
   - href: /about

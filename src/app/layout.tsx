@@ -26,39 +26,39 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Traceweave — Open specification for checkable content reuse evidence",
+    default: "Traceweave — Check whether your work was reused",
     template: "%s — Traceweave",
   },
   description:
-    "Traceweave is an open specification for recognising your own work when it turns up somewhere else, and for producing evidence of the match that anyone can re-run and check.",
+    "Check whether your work was reused, and get evidence anyone can verify. Register any file with a signed record, compare code or plain text to see the passages they share, and re-run any check to get the same result.",
   openGraph: {
     type: "website",
     url: SITE_URL,
     siteName: "Traceweave",
-    title: "Traceweave — Open specification for checkable content reuse evidence",
+    title: "Traceweave — Check whether your work was reused",
     description:
-      "Traceweave is an open specification for recognising your own work when it turns up somewhere else, and for producing evidence of the match that anyone can re-run and check.",
+      "Check whether your work was reused, and get evidence anyone can verify. Register any file with a signed record, compare code or plain text to see the passages they share, and re-run any check to get the same result.",
     images: [
       {
         url: "/opengraph-image.png",
         width: 1200,
         height: 630,
         type: "image/png",
-        alt: "Traceweave — Open specification for checkable content reuse evidence",
+        alt: "Traceweave — Check whether your work was reused",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Traceweave — Open specification for checkable content reuse evidence",
+    title: "Traceweave — Check whether your work was reused",
     description:
-      "Traceweave is an open specification for recognising your own work when it turns up somewhere else, and for producing evidence of the match that anyone can re-run and check.",
+      "Check whether your work was reused, and get evidence anyone can verify. Register any file with a signed record, compare code or plain text to see the passages they share, and re-run any check to get the same result.",
     images: [
       {
         url: "/opengraph-image.png",
         width: 1200,
         height: 630,
-        alt: "Traceweave — Open specification for checkable content reuse evidence",
+        alt: "Traceweave — Check whether your work was reused",
       },
     ],
   },
@@ -85,7 +85,7 @@ const STRUCTURED_DATA = {
       name: "Traceweave",
       url: SITE_URL,
       description:
-        "Traceweave is an open specification for recognising your own work when it turns up somewhere else, and for producing evidence of the match that anyone can re-run and check.",
+        "Check whether your work was reused, and get evidence anyone can verify. Register any file with a signed record, compare code or plain text to see the passages they share, and re-run any check to get the same result.",
       inLanguage: "en",
     },
     {
@@ -95,7 +95,7 @@ const STRUCTURED_DATA = {
       codeRepository: SPEC_REPO_URL,
       url: SITE_URL,
       description:
-        "Traceweave is an open specification for recognising your own work when it turns up somewhere else, and for producing evidence of the match that anyone can re-run and check. Designed to cover source code, writing, images and audio on one shared evidence format, with Go and Rust as the first two case studies.",
+        "Check whether your work was reused, and get evidence anyone can verify. Register any file with a signed record, compare code or plain text to see the passages they share, and re-run any check to get the same result. It covers source code in Go, Rust, TypeScript, JavaScript and Python, and plain-text writing, on one shared evidence format.",
       programmingLanguage: ["Rust", "Go"],
       license: [
         "https://creativecommons.org/licenses/by/4.0/",

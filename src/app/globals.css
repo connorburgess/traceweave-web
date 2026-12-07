@@ -292,23 +292,15 @@ pre code {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: right center;
+  object-position: center;
 }
 
-.theme-img-light {
+.try-shelf-media img {
   display: block;
-}
-
-.theme-img-dark {
-  display: none;
-}
-
-[data-theme="dark"] .theme-img-light {
-  display: none;
-}
-
-[data-theme="dark"] .theme-img-dark {
-  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--tw-border);
+  border-radius: var(--tw-radius-md);
 }
 
 @media (max-width: 860px) {
@@ -757,7 +749,7 @@ pre code {
 /* Content-type specimen plate strip on /coverage */
 .medium-plates {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--tw-space-4);
   margin: 1rem 0 1.5rem;
 }
@@ -794,12 +786,6 @@ pre code {
   font-weight: 500;
   color: var(--tw-text-muted);
   background: var(--tw-surface);
-}
-
-@media (max-width: 860px) {
-  .medium-plates {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 /* Lists */
@@ -844,48 +830,6 @@ pre code {
   margin-top: 0.9rem;
   margin-bottom: 0;
   max-width: var(--measure);
-}
-
-/* For agents architecture diagram (desktop + mobile inline SVGs) */
-.agents-diagram-figure {
-  width: 100%;
-  max-width: var(--max-width);
-}
-
-.agents-diagram-desktop svg,
-.agents-diagram-mobile svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.agents-diagram-mobile {
-  display: none;
-}
-
-@media (max-width: 680px) {
-  .agents-diagram-desktop {
-    display: none;
-  }
-  .agents-diagram-mobile {
-    display: block;
-  }
-}
-
-.agents-notices {
-  background: var(--tw-surface);
-  border-color: var(--tw-border);
-}
-
-/* Keep tactile Copy button clear of wide JSON/text lines on /agents */
-.agents-example-col .code-block-wrap pre {
-  padding-top: 2.6rem;
-  padding-right: 1.125rem;
-}
-
-.agents-rendered-wrap .code-block-wrap pre {
-  white-space: pre-wrap;
-  word-break: break-word;
 }
 
 /* Tables (inset outline keeps table flush with container left/right edges) */

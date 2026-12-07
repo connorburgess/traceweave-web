@@ -7,8 +7,6 @@ navItems:
     label: What it covers
   - href: /evidence
     label: Evidence & limits
-  - href: /agents
-    label: For agents
   - href: /roadmap
     label: Roadmap
   - href: /about

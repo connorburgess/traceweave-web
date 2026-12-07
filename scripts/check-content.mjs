@@ -438,7 +438,7 @@ function main() {
   }
 
   // 5. Ensure required licence instruments exist, and that the
-  //    multi-medium scope cited on the home page is backed by README.md and ROADMAP.md.
+  //    supported-content scope cited on the site is backed by README.md and ROADMAP.md.
   for (const requiredFile of [
     "LICENSE.md",
     "LICENSES/Apache-2.0.txt",
@@ -451,14 +451,8 @@ function main() {
 
   const readmeText = fs.readFileSync(path.join(specDir, "README.md"), "utf8");
   const roadmapText = fs.readFileSync(path.join(specDir, "ROADMAP.md"), "utf8");
-  if (
-    !readmeText.includes("source code, writing, images and audio") &&
-    !readmeText.includes("text, images, and audio") &&
-    !readmeText.includes("source code, writing, and planned image/audio profiles")
-  ) {
-    errors.push(
-      "README.md in spec checkout no longer lists multi-medium scope (code, writing/text, images, audio)"
-    );
+  if (!readmeText.includes("## Supported content")) {
+    errors.push("README.md in spec checkout no longer has the Supported content section the coverage page relies on");
   }
   if (!roadmapText.includes("## Pilot languages") || !roadmapText.includes("## Later profiles and sequence")) {
     errors.push("ROADMAP.md in spec checkout missing expected pilot-languages or later-profiles sections");

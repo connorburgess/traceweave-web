@@ -37,11 +37,13 @@ sourceLinks:
     label: Licences
   - href: mailto:connor@seatbeltlabs.com
     label: Contact
+  - href: https://seatbeltlabs.com/privacy
+    label: Privacy
 maintainerName: SEATBELT LABS
 maintainerHref: https://seatbeltlabs.com
 copyrightLine: © 2026 Seatbelt Labs
 licenceLine: >-
   Prose licensed under [CC BY 4.0](spec:LICENSES/CC-BY-4.0.txt). Code, schemas,
   and test vectors licensed under [Apache-2.0](spec:LICENSES/Apache-2.0.txt).
-  Static site · No tracking, cookies, or third-party scripts.
+  Static site.
 ---

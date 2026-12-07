@@ -126,18 +126,6 @@ const AudienceSectionSchema = z
   })
   .strict();
 
-const ProgressSectionSchema = z
-  .object({
-    type: z.literal("progress"),
-    id: z.string().min(1),
-    eyebrow: z.string().min(1),
-    heading: z.string().min(1),
-    intro: z.string().min(1),
-    stats: z.array(StatItemSchema).min(1),
-    actions: z.array(ActionSchema).min(1),
-  })
-  .strict();
-
 const PipelineSectionSchema = z
   .object({
     type: z.literal("pipeline"),
@@ -266,97 +254,6 @@ const ProseSectionSchema = z
   })
   .strict();
 
-const CardPairSectionSchema = z
-  .object({
-    type: z.literal("card-pair"),
-    id: z.string().min(1),
-    eyebrow: z.string().min(1),
-    heading: z.string().min(1),
-    cards: z.array(SimpleCardSchema).length(2),
-  })
-  .strict();
-
-const ImageFpTableSectionSchema = z
-  .object({
-    type: z.literal("image-fp-table"),
-    id: z.string().min(1),
-    eyebrow: z.string().min(1),
-    heading: z.string().min(1),
-    intro: z.string().min(1),
-    tableHeaders: z.array(z.string().min(1)).length(3),
-    outro: z.string().min(1),
-  })
-  .strict();
-
-const GateRulesSectionSchema = z
-  .object({
-    type: z.literal("gate-rules"),
-    id: z.string().min(1),
-    heading: z.string().min(1),
-    cards: z
-      .array(
-        z
-          .object({
-            title: z.string().min(1),
-            body: z.string().min(1),
-          })
-          .strict()
-      )
-      .length(3),
-    countsHeading: z.string().min(1),
-    countsIntro: z.string().min(1),
-    countsHeaders: z.array(z.string().min(1)).length(6),
-  })
-  .strict();
-
-const MilestonesTableSectionSchema = z
-  .object({
-    type: z.literal("milestones-table"),
-    id: z.string().min(1),
-    eyebrow: z.string().min(1),
-    heading: z.string().min(1),
-    intro: z.string().min(1),
-    tableHeaders: z.array(z.string().min(1)).length(4),
-    rows: z
-      .array(
-        z
-          .object({
-            id: z.string().min(1),
-            name: z.string().min(1),
-            gates: z.string().min(1),
-            status: z.string().min(1),
-            summary: z.string().min(1),
-          })
-          .strict()
-      )
-      .min(1),
-  })
-  .strict();
-
-const TracksTableSectionSchema = z
-  .object({
-    type: z.literal("tracks-table"),
-    id: z.string().min(1),
-    eyebrow: z.string().min(1),
-    heading: z.string().min(1),
-    tableHeaders: z.array(z.string().min(1)).length(3),
-    rows: z
-      .array(
-        z
-          .object({
-            track: z.string().min(1),
-            scope: z.string().min(1),
-            state: z.string().min(1),
-          })
-          .strict()
-      )
-      .min(1),
-    actions: z.array(ActionSchema).min(1),
-    footerLinkText: z.string().min(1),
-    footerLinkHref: z.string().min(1),
-  })
-  .strict();
-
 const GovernanceGridSectionSchema = z
   .object({
     type: z.literal("governance-grid"),
@@ -384,7 +281,6 @@ export const SectionSchema = z.discriminatedUnion("type", [
   WorkflowSectionSchema,
   EvidenceScopeSectionSchema,
   AudienceSectionSchema,
-  ProgressSectionSchema,
   PipelineSectionSchema,
   WorkedExampleSectionSchema,
   LayersSectionSchema,
@@ -392,11 +288,6 @@ export const SectionSchema = z.discriminatedUnion("type", [
   PlannedExtensionsSectionSchema,
   StatSectionSchema,
   ProseSectionSchema,
-  CardPairSectionSchema,
-  ImageFpTableSectionSchema,
-  GateRulesSectionSchema,
-  MilestonesTableSectionSchema,
-  TracksTableSectionSchema,
   GovernanceGridSectionSchema,
   LicensingSectionSchema,
 ]);

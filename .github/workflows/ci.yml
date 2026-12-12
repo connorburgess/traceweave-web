@@ -23,11 +23,16 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Check out published specification branch for content verification
+      # The specification is checked out at a fixed commit so that later edits
+      # on its roadmap-v2 branch cannot change this check without a change
+      # here. To bump: set ref to a newer roadmap-v2 commit SHA, run
+      # `npm run check:content` against that commit locally, and update any
+      # copy the check or a review flags in the same pull request.
+      - name: Check out pinned specification commit for content verification
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: connorburgess/traceweave-spec
-          ref: roadmap-v2
+          ref: 70502c1011c7f0b91c931461ae3081119a7ac145 # roadmap-v2, 2026-12-11
           path: .spec-checkout
           persist-credentials: false
 

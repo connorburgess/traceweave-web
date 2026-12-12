@@ -1,9 +1,9 @@
 ---
 title: What it covers
 description: >-
-  What Traceweave compares today: code in Go, Rust, TypeScript, JavaScript and
-  Python, and plain-text writing. It also defines signed records and review
-  notes.
+  What Traceweave compares today: code in Go, Rust, TypeScript and Python,
+  and plain-text writing. Rules for JavaScript, JSX and TSX are published.
+  It also defines signed records and review notes.
 canonical: /coverage
 sections:
   - type: page-header
@@ -29,13 +29,21 @@ sections:
         summary: >-
           Finds copied code, including copies where names were changed.
         sourcePath: profiles/code.md
-      - kind: TypeScript and JavaScript code
+      - kind: TypeScript code
         profiles: ts-tokens
         status: Supported
         statusTone: active
         summary: >-
-          Finds copied code. Files that use JSX (React-style markup) are not
-          covered.
+          Finds copied code in `.ts`, `.mts` and `.cts` files.
+        sourcePath: profiles/typescript.md
+      - kind: JavaScript, JSX and TSX code
+        profiles: tsx-tokens
+        status: Specified
+        statusTone: specified
+        summary: >-
+          The rules and their tests are published, including for JSX
+          (React-style markup). The tools that apply them are not released
+          yet, so these files can't be compared today.
         sourcePath: profiles/typescript.md
       - kind: Python code
         profiles: py-tokens

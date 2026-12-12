@@ -30,8 +30,9 @@ sections:
         variant: secondary
     statusLabel: "Where it stands today:"
     statusBody: >-
-      Comparison works on code in Go, Rust, TypeScript, JavaScript and Python,
-      and on plain-text writing. Traceweave has two separately written
+      Comparison works on code in Go, Rust, TypeScript and Python, and on
+      plain-text writing; rules for JavaScript, JSX and TSX are published, and
+      the tools for them are not released yet. Traceweave has two separately written
       implementations, in Go and Rust, that give exactly the same results on
       the published tests; they are not yet public.
       It is experimental and not yet evaluated on real-world data.

@@ -28,7 +28,7 @@ npm run check:content -- --spec-dir /path/to/traceweave-spec
 npm run build
 ```
 
-`npm run check:content` checks every cited specification path and registered numerical claim against a local checkout of the specification's `roadmap-v2` branch (passed via `--spec-dir`, `TRACEWEAVE_SPEC_DIR`, or a sibling `../traceweave-spec-public-wt` directory), and rejects forbidden claims, home-directory paths, and stray attribution markers.
+`npm run check:content` checks every cited specification path and registered numerical claim against a local checkout of the specification (passed via `--spec-dir`, `TRACEWEAVE_SPEC_DIR`, or a sibling `../traceweave-spec-public-wt` directory), and rejects forbidden claims, home-directory paths, and stray attribution markers. CI checks against a fixed `roadmap-v2` commit, set as `ref` in `.github/workflows/ci.yml`; to move to a newer specification, change that SHA, run the check locally against the same commit, and update any affected copy in the same pull request.
 
 ## Editing content
 

@@ -15,11 +15,14 @@
  *     is not accounted for in either CITED_FACTS or the small allowlist of
  *     non-metric UI/structural numbers (such as 404, 1.0, CSS sizes, or
  *     section/step indices).
+ *  6. The coverage page's profile rows disagree with the "What works today"
+ *     section of the specification README.
  */
 
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
+import YAML from "yaml";
 
 const REPO_ROOT = process.cwd();
 const SPEC_BLOB_PREFIX =
@@ -174,6 +177,69 @@ function stripMarkdownControlTokens(source) {
     .replace(/\{\{(?:fact|code|source):[^}]+\}\}/g, " ")
     .replace(/\(spec:[^)]+\)/g, " ")
     .replace(/^\s*(?:sourcePath|anchor|href|canonical|id|type|columns):\s*.*$/gm, " ");
+}
+
+// The coverage page's profile rows must agree with the "What works today"
+// section of the specification README: every profile the page marks as
+// supported ("active") must be in that section's table, every profile in the
+// table must be marked supported on the page, and any other profile the page
+// lists must be named in the section's text but not in its table.
+const README_COVERAGE_HEADING = "## What works today";
+
+function checkCoverageAgainstReadme(readmeText) {
+  const errors = [];
+  const start = readmeText.indexOf(`\n${README_COVERAGE_HEADING}\n`);
+  if (start === -1) {
+    return [
+      `README.md in spec checkout has no "${README_COVERAGE_HEADING}" section, which the coverage page relies on`,
+    ];
+  }
+  const rest = readmeText.slice(start + README_COVERAGE_HEADING.length + 2);
+  const end = rest.search(/^## /m);
+  const sectionText = end === -1 ? rest : rest.slice(0, end);
+  const lines = sectionText.split(/\r?\n/);
+  const tableText = lines.filter((l) => l.trimStart().startsWith("|")).join("\n");
+  const proseText = lines.filter((l) => !l.trimStart().startsWith("|")).join("\n");
+  const tableIds = new Set([...tableText.matchAll(/`([a-z0-9-]+)`/g)].map((m) => m[1]));
+
+  const coverageRel = path.join("content", "pages", "coverage.md");
+  const coverageSource = fs.readFileSync(path.join(REPO_ROOT, coverageRel), "utf8");
+  const frontMatter = coverageSource.match(/^---\n([\s\S]*?)\n---/);
+  const sections = frontMatter ? YAML.parse(frontMatter[1])?.sections ?? [] : [];
+  const matrix = sections.find((s) => s.type === "coverage-matrix");
+  if (!matrix) {
+    return [`${coverageRel}: no coverage-matrix section found`];
+  }
+
+  const pageActive = new Set();
+  for (const row of matrix.rows) {
+    for (const id of String(row.profiles).split(",").map((p) => p.trim()).filter(Boolean)) {
+      if (row.statusTone === "active") {
+        pageActive.add(id);
+        if (!tableIds.has(id)) {
+          errors.push(
+            `${coverageRel}: "${row.kind}" marks ${id} as supported, but it is not in the "${README_COVERAGE_HEADING}" table of the spec README`
+          );
+        }
+      } else if (tableIds.has(id)) {
+        errors.push(
+          `${coverageRel}: "${row.kind}" marks ${id} as "${row.status}", but the spec README lists it in the "${README_COVERAGE_HEADING}" table`
+        );
+      } else if (!proseText.includes(`\`${id}\``)) {
+        errors.push(
+          `${coverageRel}: "${row.kind}" lists ${id}, but the "${README_COVERAGE_HEADING}" section of the spec README does not mention it`
+        );
+      }
+    }
+  }
+  for (const id of tableIds) {
+    if (!pageActive.has(id)) {
+      errors.push(
+        `spec README "${README_COVERAGE_HEADING}" table lists ${id}, but ${coverageRel} does not mark it as supported`
+      );
+    }
+  }
+  return errors;
 }
 
 function main() {
@@ -451,9 +517,7 @@ function main() {
 
   const readmeText = fs.readFileSync(path.join(specDir, "README.md"), "utf8");
   const roadmapText = fs.readFileSync(path.join(specDir, "ROADMAP.md"), "utf8");
-  if (!readmeText.includes("## Supported content")) {
-    errors.push("README.md in spec checkout no longer has the Supported content section the coverage page relies on");
-  }
+  errors.push(...checkCoverageAgainstReadme(readmeText));
   if (!roadmapText.includes("## Pilot languages") || !roadmapText.includes("## Later profiles and sequence")) {
     errors.push("ROADMAP.md in spec checkout missing expected pilot-languages or later-profiles sections");
   }

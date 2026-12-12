@@ -95,7 +95,7 @@ const STRUCTURED_DATA = {
       codeRepository: SPEC_REPO_URL,
       url: SITE_URL,
       description:
-        "Check whether your work was reused, and get evidence anyone can verify. Register any file with a signed record, compare code or plain text to see the passages they share, and re-run any check to get the same result. It covers source code in Go, Rust, TypeScript, JavaScript and Python, and plain-text writing, on one shared evidence format.",
+        "Check whether your work was reused, and get evidence anyone can verify. Register any file with a signed record, compare code or plain text to see the passages they share, and re-run any check to get the same result. It covers source code in Go, Rust, TypeScript and Python, and plain-text writing, on one shared evidence format.",
       programmingLanguage: ["Rust", "Go"],
       license: [
         "https://creativecommons.org/licenses/by/4.0/",

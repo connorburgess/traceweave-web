@@ -53,6 +53,10 @@ try {
     const { origin, pathname } = new URL(link);
     assert.equal(origin, "https://traceweave.org");
     const source = await readFile("out/" + (pathname.slice(1) || "index") + ".html", "utf8");
+    if (pathname === "/") {
+      const status = load(source)("footer").text().match(/Experimental \(.*?\)\. Not a standard[^.]*\./);
+      assert(status && guide.includes(status[0]));
+    }
     const expected = headings(load(source)("main").html());
     assert(expected.length);
     for (const ua of ["Mozilla/5.0", "Googlebot", "Bingbot", "GPTBot", "NotChatGPT-User"]) {

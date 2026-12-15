@@ -1,0 +1,15 @@
+# Traceweave
+
+> Traceweave is an open specification for checking whether your work was reused, with evidence anyone can re-run and check. It is an experimental draft with no signed release.
+
+## Overview
+
+- [Check whether your work was reused](https://traceweave.org/)
+- [Fingerprint, compare, and let anyone re-check](https://traceweave.org/how-it-works)
+- [What Traceweave covers](https://traceweave.org/coverage)
+
+## Evidence and status
+
+- [What a result means, and what has been tested](https://traceweave.org/evidence)
+- [What comes next](https://traceweave.org/roadmap)
+- [About Traceweave](https://traceweave.org/about)

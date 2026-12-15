@@ -28,5 +28,77 @@
       "destination": "/",
       "permanent": false
     }
+  ],
+  "routes": [
+    {
+      "src": "^/(about|coverage|evidence|how-it-works|roadmap|)$",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "has": [
+        {
+          "type": "header",
+          "key": "accept",
+          "value": "(?i)(?:.*,\\s*)?text/markdown\\s*(?:;\\s*q=(?:1(?:\\.0+)?|0?\\.\\d*[1-9]\\d*))?\\s*(?:,.*)?"
+        }
+      ],
+      "missing": [
+        {
+          "type": "header",
+          "key": "rsc",
+          "value": "1"
+        }
+      ],
+      "dest": "/read/page-$1.md",
+      "headers": {
+        "Content-Type": "text/markdown; charset=utf-8",
+        "Cache-Control": "private, max-age=0, must-revalidate",
+        "Vary": "Accept, User-Agent"
+      }
+    },
+    {
+      "src": "^/(about|coverage|evidence|how-it-works|roadmap|)$",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": "(?i)(?:.*[^a-z0-9_.-])?(?:apifywebsitecontentcrawler|atlassian-bot|chatgpt-user|claude-searchbot|claude-user|duckassistbot|enivei-user|haiku-searchbot|karlacrawler|keenable-user|linkup-user|meta-externalfetcher|mistralai-index|mistralai-user|oai-searchbot|perplexity-user|perplexitybot)(?:[^a-z0-9_.-].*)?"
+        }
+      ],
+      "missing": [
+        {
+          "type": "header",
+          "key": "rsc",
+          "value": "1"
+        },
+        {
+          "type": "header",
+          "key": "accept",
+          "value": "(?i)(?:.*,\\s*)?text/html\\s*;\\s*q=0(?:\\.0+)?\\s*(?:,.*)?"
+        }
+      ],
+      "dest": "/read/page-$1.html",
+      "headers": {
+        "Content-Type": "text/html; charset=utf-8",
+        "Cache-Control": "private, max-age=0, must-revalidate",
+        "Vary": "Accept, User-Agent"
+      }
+    },
+    {
+      "src": "^/(about|coverage|evidence|how-it-works|roadmap|)$",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "headers": {
+        "Vary": "Accept, User-Agent"
+      },
+      "continue": true
+    }
   ]
 }

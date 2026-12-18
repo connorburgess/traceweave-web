@@ -1,9 +1,9 @@
 ---
 title: What it covers
 description: >-
-  What Traceweave compares today: code in Go, Rust, TypeScript and Python,
-  and plain-text writing. Rules for JavaScript, JSX and TSX are published.
-  It also defines signed records and review notes.
+  Traceweave compares Go, Rust, TypeScript, Python and plain text. The
+  rules for JavaScript, JSX and TSX are published, but tools for those
+  files are unreleased.
 canonical: /coverage
 sections:
   - type: page-header
@@ -27,39 +27,38 @@ sections:
         status: Supported
         statusTone: active
         summary: >-
-          Finds copied code, including copies where names were changed.
+          Compares tokens with and without names. Renaming can still hide a match.
         sourcePath: profiles/code.md
       - kind: TypeScript code
         profiles: ts-tokens
         status: Supported
         statusTone: active
         summary: >-
-          Finds copied code in `.ts`, `.mts` and `.cts` files.
+          Compares `.ts`, `.mts` and `.cts` files.
         sourcePath: profiles/typescript.md
       - kind: JavaScript, JSX and TSX code
         profiles: tsx-tokens
         status: Specified
         statusTone: specified
         summary: >-
-          The rules and their tests are published, including for JSX
-          (React-style markup). The tools that apply them are not released
-          yet, so these files can't be compared today.
+          The rules and tests cover `.js`, `.mjs`, `.cjs`, `.jsx` and
+          `.tsx`. Implementations are not yet released.
         sourcePath: profiles/typescript.md
       - kind: Python code
         profiles: py-tokens
         status: Supported
         statusTone: active
         summary: >-
-          Finds copied Python code, including copies where names were changed.
+          Compares Python tokens. Matching accuracy has yet to be measured.
         sourcePath: profiles/python.md
       - kind: Plain text
         profiles: text-plain
         status: Supported
         statusTone: active
         summary: >-
-          Finds passages copied word for word, even with changed letter case or
-          look-alike characters. It does not find paraphrased or translated
-          text, or very short fragments.
+          Compares words and can ignore case and some look-alike characters.
+          Short passages, paraphrases, translations and writing without
+          spaces can be missed.
         sourcePath: profiles/text.md
         anchor: 13-limits-what-the-profile-cannot-detect-or-claim
     noteHeading: Other content types
@@ -75,13 +74,11 @@ sections:
       Besides comparing files, Traceweave defines two kinds of record.
     cards:
       - title: Signed records
-        status: Specified; in Shelf
+        status: In Shelf
         summary: >-
-          A signed record names the exact file you registered, with optional
-          independent proof of when. Anyone you share it with can check it
-          offline. Each check (signature, whose key, which file, when) is
-          reported on its own. Try it in
-          [Shelf](https://shelf.traceweave.org).
+          [Shelf](https://shelf.traceweave.org) signs a statement identifying the exact file. You can
+          verify it offline. A time bound requires separate time evidence
+          you trust. [Check a record](https://docs.traceweave.org/docs/embedding-and-shelf).
         sourcePath: spec/registration-record.md
       - title: Origin and licence notes
         status: Specified
@@ -94,7 +91,7 @@ sections:
       - label: Evidence & limits
         href: /evidence
         variant: primary
-      - label: Technical documentation
-        href: "docs:"
+      - label: Profile details
+        href: https://docs.traceweave.org/docs/profiles
         variant: secondary
 ---

@@ -9,17 +9,14 @@ sections:
     eyebrow: How it works
     heading: Fingerprint, compare, and let anyone re-check
     lead: >-
-      Traceweave makes a fingerprint of your code or text on your own machine.
-      It compares fingerprints to find the passages two files share. Anyone
-      with the same inputs can re-run the comparison and get exactly the same
-      answer.
+      Open [Compare in Shelf](https://shelf.traceweave.org#compare)
+      and paste two samples of code or plain text. Traceweave compares
+      their fingerprints on your device. Registration is optional.
     body: >-
-      You can try each step in [Shelf](https://shelf.traceweave.org), in your
-      browser: fingerprint files, compare them, replay a report to check it,
-      register a work and verify a registration. Replaying a report re-runs
-      the comparison; to look at the matching text itself, you also need the
-      original files. The technical details are in the
-      [documentation](docs:).
+      To replay a report, use the same catalogues and comparison settings.
+      You also need the original files to read the matching passages.
+      The [Shelf guide](https://docs.traceweave.org/docs/embedding-and-shelf)
+      covers replay and signed records.
 
   - type: worked-example
     id: example-heading
@@ -38,15 +35,12 @@ sections:
       {{fact:we.cand.tokenCount}} tokens (words and symbols)
     calloutParagraphs:
       - >-
-        **What Traceweave found:** {{fact:we.exact.referenceInCandidate}} of
-        the small file's fingerprints appear in the larger file. Across both
-        whole files the overlap is only {{fact:we.exact.jaccard}}, because the
-        larger file has other code around it. Traceweave reports both numbers,
-        so a small copied part is not lost inside a large file.
+        **Containment.** {{fact:we.exact.referenceInCandidate}} of the small
+        file's distinct fingerprints appear in the larger file. The extra
+        code brings whole-file similarity down to {{fact:we.exact.jaccard}}.
       - >-
-        **The same answer for everyone:** the Go and Rust implementations
-        produce the identical report for this example, down to its digest
-        {{code:we.bodySha256}}.
+        **Replay.** Both implementations produce the same report body
+        with digest {{code:we.bodySha256}}. [Read the report field by field](https://docs.traceweave.org/docs/how-it-works#worked-comparison-example-go-function-in-host).
     companionsHeading: Two more cases from the same tests
     companions:
       - title: Names changed
@@ -91,11 +85,11 @@ sections:
         records: Fingerprints, private catalogues and comparison reports
         status: Works for code and text
         statusTone: active
-      - layer: Which key signed, and when
+      - layer: Signing key and time evidence
         records: >-
-          A signed record of the file, with optional independent proof of
-          time, checked under a trust policy you choose
-        status: Specified; in Shelf
+          A signature over a record naming the file. A time bound needs
+          separate evidence accepted under your trust policy.
+        status: Signing in Shelf
         statusTone: active
       - layer: What a person concluded
         records: Origin and licence notes, in their own record
@@ -108,7 +102,7 @@ sections:
       - label: Evidence & limits
         href: /evidence
         variant: secondary
-      - label: Technical documentation
-        href: "docs:"
+      - label: Technical walkthrough
+        href: https://docs.traceweave.org/docs/how-it-works
         variant: secondary
 ---

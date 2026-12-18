@@ -1,14 +1,12 @@
 # Traceweave website (`traceweave.org`)
 
-The source for [traceweave.org](https://traceweave.org), the website of Traceweave.
+[Traceweave](https://traceweave.org) is an open, non-commercial specification with free tools for comparing code and plain text locally. This repository contains the website.
 
-Traceweave is an open, non-commercial specification with free verification tools for recognising your own work when it turns up somewhere else, and for producing evidence of the match that anyone can re-run and check. The website explains what Traceweave does, how its local comparison workflow works, what a comparison records and where it stops, and who it is for.
+- [Compare two samples in Shelf](https://shelf.traceweave.org#compare) or [follow a worked example](https://traceweave.org/how-it-works#example-heading).
+- [Read the reference](https://docs.traceweave.org) for supported files, signed records and how to replay a report. The [public specification](https://github.com/connorburgess/traceweave-spec/tree/roadmap-v2) defines the formats and tests.
+- See [what has been tested](https://traceweave.org/evidence), [what comes next](https://traceweave.org/roadmap) and the [full roadmap](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/ROADMAP.md).
 
-- **Specification:** [traceweave-spec](https://github.com/connorburgess/traceweave-spec/tree/roadmap-v2)
-- **Reference documentation:** [docs.traceweave.org](https://docs.traceweave.org)
-- **Roadmap and progress:** [ROADMAP.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/ROADMAP.md) in the specification repository, and the site's [Roadmap page](https://traceweave.org/roadmap)
-
-Traceweave is experimental. A match shows shared material; it does not establish ownership, authorship or copying. Every factual claim and figure on the site links to its source file in the published specification, and CI checks those sources and figures against it.
+Traceweave is experimental. A match shows shared material. It cannot establish ownership, authorship, copying or permission. A comparison can miss reuse.
 
 ## Local development and checks
 
@@ -44,7 +42,7 @@ Galley is not a site dependency and adds no routes or build plugins. Edits stay 
 
 `npm run build` outputs a static site to `out/`. Fonts are self-hosted. Open Graph and Twitter card images, `sitemap.xml`, and `robots.txt` are generated at build time.
 
-The root layout configures Vercel Analytics (`@vercel/analytics/next`) and Speed Insights (`@vercel/speed-insights/next`). In production builds it also configures Google Analytics, Microsoft Clarity and the Cloudflare Web Analytics beacon. This describes the source configuration, not verified runtime network, cookie or privacy behaviour.
+The website uses analytics. See the [privacy policy](https://seatbeltlabs.com/privacy).
 
 ## Licences
 

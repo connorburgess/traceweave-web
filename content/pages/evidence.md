@@ -9,8 +9,8 @@ sections:
     eyebrow: Evidence and limits
     heading: What a result means, and what has been tested
     lead: >-
-      Plain answers first, then the figures. Every figure links to its record
-      in the published specification.
+      Start with the [worked example](/how-it-works#example-heading)
+      to see how to read a match, then check the tests and their limits.
 
   - type: prose-section
     id: summary-heading
@@ -18,25 +18,25 @@ sections:
     heading: What the results mean for you
     paragraphs:
       - >-
-        **A match is a lead, not a verdict.** It shows that two files share
-        material. It does not show who owns it, who wrote it, or that anyone
-        copied it. Finding no match does not prove that nothing was reused.
+        **Review the passages.** A match shows shared material. It does
+        not establish ownership, authorship, copying or permission.
+        A comparison can miss reuse.
       - >-
-        **What has been tested.** Traceweave's Go and Rust implementations
-        were written separately, and they give exactly the same results across
-        millions of test cases. That shows the specification is precise enough
-        to build twice. It does not show how often matching finds real reuse:
-        Traceweave has not been evaluated on real-world data.
+        **Check the scope of the tests.** The
+        {{source:README.md#what-has-been-measured|Go and Rust study}}
+        used separate projects for tuning and testing. Its results apply
+        to those projects and settings. Traceweave claims no general
+        detection or false-alarm rate.
       - >-
-        **What hides a copy.** Light rewriting, reordering, restructuring,
-        paraphrasing and translating into another language can all stop a
-        match.
+        **Expect misses.** Renaming identifiers made copies harder to find
+        in that study. The {{source:profiles/text.md#13-limits-what-the-profile-cannot-detect-or-claim|edited prose test}}
+        also found misses. Reordering, paraphrasing and translation can
+        hide shared material.
       - >-
-        **What a signed record shows.** It shows which key signed a statement
-        about which exact file. It does not prove who holds the key. On its
-        own it does not prove when the work was made, and anyone who has a copy
-        can register it, so registering first is not the same as creating
-        first.
+        **Check the signing key.** A signature identifies the key that signed
+        a statement about a file. Anyone with a copy can register it.
+        A signature alone cannot tell you who holds the key or when
+        the work was made.
 
   - type: stat-section
     id: determinism-heading
@@ -75,18 +75,18 @@ sections:
   - type: prose-section
     id: prior-art-heading
     eyebrow: Figures · Matching limits
-    heading: How much unchanged text a match needs
+    heading: How a shared passage can go unreported
     paragraphs:
       - >-
-        Matching builds on a well-known technique called winnowing (Schleimer,
-        Wilkerson and Aiken, {{fact:winnow.year}}). With the current settings,
-        the smallest match Traceweave reports is {{fact:winnow.min}} tokens
-        (words or symbols) in a row, and any unchanged stretch of
-        {{fact:winnow.run}} tokens is always picked up.
+        Traceweave selects fingerprints with a method called winnowing
+        (Schleimer, Wilkerson and Aiken, {{fact:winnow.year}}).
+        In the [Go example](/how-it-works#example-heading), an unchanged run of {{fact:winnow.run}} tokens
+        shares at least one fingerprint. A token is a word or symbol in the code.
       - >-
-        Inserting one extra token every few tokens is enough to break
-        matching. That is why light rewriting, reordering, restructuring,
-        paraphrasing and translation are not found.
+        One fingerprint alone cannot trigger a match in that example.
+        The report needs two distinct fingerprints in the same region
+        after common ones are excluded. The shortest possible match spans
+        {{fact:winnow.min}} tokens. Edits can break up longer runs.
         {{source:research/lanes/11-report-audit.md|Report audit}} ·
         {{source:spec/extraction.md#8-winnowing-selection|Technical details}}
 
@@ -96,11 +96,14 @@ sections:
     heading: Signed records check out across implementations
     paragraphs:
       - >-
-        Records signed by the Go implementation verify in the Rust one, and the
-        other way round: **{{fact:m4.dsseOutcomes}}** signing checks passed
-        across all four pairings. **{{fact:m4.commitOutcomes}}** checks of
-        catalogue commitments (a way to lock in a catalogue without revealing
-        it) also agreed, {{fact:m4.totalOutcomes}} checks in total.
+        Go and Rust verified each other's signatures in the
+        {{source:research/lanes/signing-interop-results.md|signing experiment}}.
+        All **{{fact:m4.dsseOutcomes}}** checks passed.
+        A {{source:research/lanes/signing-policy-results.md|separate study}}
+        passed **{{fact:m4.totalOutcomes}}** checks of signing rules,
+        message framing and catalogue commitments. Of those,
+        **{{fact:m4.commitOutcomes}}** checked how to bind a catalogue to
+        a digest without revealing its contents.
       - >-
         Both implementations pass the published registration tests with no
         differences. Time evidence from a timestamp authority or from Bitcoin
@@ -108,8 +111,8 @@ sections:
         in the {{source:spec/registration-record.md|registration specification}}.
         {{source:docs/release/conformance-matrix.md|Conformance matrix}}
     actions:
-      - label: Technical documentation
-        href: "docs:"
+      - label: Evidence and provenance
+        href: https://docs.traceweave.org/docs/evidence-and-provenance
         variant: primary
       - label: Roadmap
         href: /roadmap

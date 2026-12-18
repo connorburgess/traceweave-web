@@ -1,6 +1,6 @@
 # Traceweave
 
-> Traceweave is an open specification for checking whether your work was reused, with evidence anyone can re-run and check. Experimental (0.1.0-draft.1). Not a standard and not yet evaluated on real-world data.
+> Compare code or plain text locally and check where passages match. Traceweave is an open specification. Experimental (0.1.0-draft.1). Not a standard. No general detection or false-alarm rate is claimed.
 
 ## Overview
 

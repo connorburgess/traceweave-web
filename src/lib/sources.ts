@@ -1,7 +1,7 @@
 export const SITE_URL = "https://traceweave.org";
 export const DOCS_URL = "https://docs.traceweave.org";
 export const SPEC_REPO_URL = "https://github.com/connorburgess/traceweave-spec";
-export const SPEC_BRANCH = "roadmap-v2";
+export const SPEC_BRANCH = "main";
 export const SPEC_BLOB_BASE = `${SPEC_REPO_URL}/blob/${SPEC_BRANCH}`;
 export const SPEC_TREE_URL = `${SPEC_REPO_URL}/tree/${SPEC_BRANCH}`;
 export const SPEC_ISSUES_URL = `${SPEC_REPO_URL}/issues`;

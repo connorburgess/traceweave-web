@@ -26,7 +26,7 @@ import YAML from "yaml";
 
 const REPO_ROOT = process.cwd();
 const SPEC_BLOB_PREFIX =
-  "https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/";
+  "https://github.com/connorburgess/traceweave-spec/blob/main/";
 
 function parseArgs(argv) {
   let specDir = process.env.TRACEWEAVE_SPEC_DIR || "";
@@ -541,7 +541,9 @@ function main() {
   const normalizedHome = homeMdSource.replace(/\s+/g, " ");
   if (
     !normalizedHome.includes("Where it stands today:") ||
-    !normalizedHome.includes("It is experimental and not yet evaluated on real-world data.")
+    !normalizedHome.includes(
+      "Matching for TypeScript and Python is also available, though experimental and not yet evaluated on real-world data."
+    )
   ) {
     errors.push(
       'content/pages/home.md: missing required plain-text status sentence in the "Where it stands today" block'

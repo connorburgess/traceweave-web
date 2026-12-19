@@ -29,9 +29,9 @@ sections:
     statusBody: >-
       You can compare plain text and code. Go and Rust matching has been
       tested on public projects. Matching for TypeScript and Python is
-      also available. It is experimental and not yet evaluated on real-world data.
-      The rules for JavaScript, JSX and TSX are published, but the tools
-      are unreleased.
+      also available, though experimental and not yet evaluated on
+      real-world data. The rules for JavaScript, JSX and TSX are
+      published, but the tools are unreleased.
     statusSources: >-
       {{source:README.md#what-has-been-measured|What has been measured}} ·
       [Supported files](/coverage) · [Roadmap](/roadmap).

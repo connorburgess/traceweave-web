@@ -33,7 +33,7 @@ sections:
       real-world data. The rules for JavaScript, JSX and TSX are
       published, but the tools are unreleased.
     statusSources: >-
-      {{source:README.md#what-has-been-measured|What has been measured}} ·
+      {{source:docs/index.md#what-has-been-measured|What has been measured}} ·
       [Supported files](/coverage) · [Roadmap](/roadmap).
 
   - type: try-shelf

@@ -23,7 +23,7 @@ sections:
         A comparison can miss reuse.
       - >-
         **Check the scope of the tests.** The
-        {{source:README.md#what-has-been-measured|Go and Rust study}}
+        {{source:docs/index.md#what-has-been-measured|Go and Rust study}}
         used separate projects for tuning and testing. Its results apply
         to those projects and settings. Traceweave claims no general
         detection or false-alarm rate.

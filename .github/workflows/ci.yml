@@ -32,7 +32,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: connorburgess/traceweave-spec
-          ref: db28618e60d69dd98c0fb8aed5f53023d6f6754a # main, 2026-12-19
+          ref: 3393c315c0b4bade657355b9202c13d1f2c98f7b # main, 2026-12-20
           path: .spec-checkout
           persist-credentials: false
 

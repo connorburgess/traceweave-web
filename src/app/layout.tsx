@@ -30,14 +30,14 @@ export const metadata: Metadata = {
     template: "%s — Traceweave",
   },
   description:
-    "Check whether your work was reused, and get evidence anyone can verify. Register any file with a signed record, compare code or plain text to see the passages they share, and re-run a comparison with the same inputs to get the same result.",
+    "Check whether your work was reused, and get evidence others can re-check. Register any file with a signed record, compare code or plain text to see the passages they share, and re-run a comparison with the same inputs to get the same result.",
   openGraph: {
     type: "website",
     url: SITE_URL,
     siteName: "Traceweave",
     title: "Traceweave — Check whether your work was reused",
     description:
-      "Check whether your work was reused, and get evidence anyone can verify. Register any file with a signed record, compare code or plain text to see the passages they share, and re-run a comparison with the same inputs to get the same result.",
+      "Check whether your work was reused, and get evidence others can re-check. Register any file with a signed record, compare code or plain text to see the passages they share, and re-run a comparison with the same inputs to get the same result.",
     images: [
       {
         url: "/opengraph-image.png",
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Traceweave — Check whether your work was reused",
     description:
-      "Check whether your work was reused, and get evidence anyone can verify. Register any file with a signed record, compare code or plain text to see the passages they share, and re-run a comparison with the same inputs to get the same result.",
+      "Check whether your work was reused, and get evidence others can re-check. Register any file with a signed record, compare code or plain text to see the passages they share, and re-run a comparison with the same inputs to get the same result.",
     images: [
       {
         url: "/opengraph-image.png",
@@ -85,7 +85,7 @@ const STRUCTURED_DATA = {
       name: "Traceweave",
       url: SITE_URL,
       description:
-        "Check whether your work was reused, and get evidence anyone can verify. Register any file with a signed record, compare code or plain text to see the passages they share, and re-run a comparison with the same inputs to get the same result.",
+        "Check whether your work was reused, and get evidence others can re-check. Register any file with a signed record, compare code or plain text to see the passages they share, and re-run a comparison with the same inputs to get the same result.",
       inLanguage: "en",
     },
     {
@@ -95,7 +95,7 @@ const STRUCTURED_DATA = {
       codeRepository: SPEC_REPO_URL,
       url: SITE_URL,
       description:
-        "Check whether your work was reused, and get evidence anyone can verify. Register any file with a signed record, compare code or plain text to see the passages they share, and re-run a comparison with the same inputs to get the same result. It covers source code in Go, Rust, TypeScript and Python, and plain-text writing, on one shared evidence format.",
+        "Check whether your work was reused, and get evidence others can re-check. Register any file with a signed record, compare code or plain text to see the passages they share, and re-run a comparison with the same inputs to get the same result. It covers source code in Go, Rust, TypeScript and Python, and plain-text writing, on one shared evidence format.",
       programmingLanguage: ["Rust", "Go"],
       license: [
         "https://creativecommons.org/licenses/by/4.0/",

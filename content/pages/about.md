@@ -2,8 +2,8 @@
 title: About
 description: >-
   Traceweave is an open, non-commercial, independent specification for
-  checking whether your work was reused, with evidence anyone can re-run and
-  check.
+  checking whether your work was reused, with evidence that anyone
+  with the same inputs can re-run and check.
 canonical: /about
 sections:
   - type: page-header
@@ -11,7 +11,8 @@ sections:
     heading: An open, non-commercial, independent specification
     lead: >-
       Traceweave is an open specification for checking whether your work was
-      reused, with evidence anyone can re-run and check.
+      reused, with evidence that anyone with the same inputs can re-run
+      and check.
     body: >-
       It is an open, non-commercial, independent project, not a company,
       standards body or legal entity. Go and Rust implementations exist to

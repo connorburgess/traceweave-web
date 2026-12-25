@@ -3,7 +3,8 @@ brandName: Traceweave
 statusLine: "**Experimental ({{fact:draftVersion}}).** Not a standard. No general detection or false-alarm rate is claimed."
 summary: >-
   Traceweave is an open specification for checking whether your work was
-  reused, with evidence anyone can re-run and check.
+  reused, with evidence that anyone with the same inputs can re-run and
+  check.
 pagesHeading: Pages
 pageLinks:
   - href: /

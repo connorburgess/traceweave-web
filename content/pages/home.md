@@ -6,7 +6,7 @@ description: >-
 canonical: /
 sections:
   - type: hero
-    heading: Check whether your work was reused, and get evidence anyone can verify.
+    heading: Check whether your work was reused, and get evidence others can re-check.
     leads:
       - >-
         Compare two files on your device. A report shows where they share
